@@ -77,3 +77,25 @@ small,[class$="-ar"],[class*="-ar "],.topbar-title-ar,.nav-label small{font-fami
 @media(max-width:900px){#about-section .about-qa,#about-section .about-status{grid-template-columns:1fr}#about-section .about-panel,#about-section .about-hero{padding:15px}#about-section .about-flow>span{display:none}}
 
 #about-section .about-steps{display:grid;gap:10px;margin-top:16px}#about-section .about-steps>div{display:grid;grid-template-columns:155px minmax(0,1fr);gap:15px;align-items:center;border:1px solid rgba(76,130,195,.2);border-radius:12px;background:rgba(5,15,34,.5);padding:13px 15px}#about-section .about-steps b{font:600 14px "Segoe UI",Arial,sans-serif;color:#72d8ff;direction:ltr;text-align:right}#about-section .about-flow{margin:12px 0 20px}#about-section .about-qa{margin-top:14px}#about-section .about-project{scroll-margin-top:12px}@media(max-width:900px){#about-section .about-steps>div{grid-template-columns:1fr;gap:4px}}
+
+/* About Project: continuous technical documentation, no card layout. */
+#about-section .about-project{gap:0;max-width:1100px;margin-inline:auto;padding:24px 30px;line-height:1.95}
+#about-section .about-hero,#about-section .about-panel{background:none;border:0;border-radius:0;box-shadow:none;padding:0;margin:0 0 25px;min-width:0}
+#about-section .about-panel{border-top:1px solid rgba(120,170,210,.22);padding-top:24px}
+#about-section .about-kicker{font-size:12px;letter-spacing:.035em;text-align:right}
+#about-section h2{margin:8px 0 15px;font-size:28px}
+#about-section h3{display:block;margin:0 0 18px;font-size:21px;line-height:1.65}
+#about-section h3 small{display:inline-block;margin-right:12px;color:#88a9cb}
+#about-section h4{margin:19px 0 6px;font-size:16px;color:#e3f1ff}
+#about-section p{font-size:15px;line-height:1.95;margin:0 0 11px;color:#c0d1e7}
+#about-section .about-status,#about-section .about-qa,#about-section .about-steps{display:block!important;margin:12px 0}
+#about-section .about-status>div,#about-section article,#about-section .about-steps>div,#about-section .about-flow>div{border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;padding:0!important;min-width:0;display:block}
+#about-section .about-status>div{margin:8px 0;font-size:14px}
+#about-section .about-status b{display:inline;margin-left:8px}
+#about-section .about-steps>div{margin:12px 0}
+#about-section .about-steps b{display:block;text-align:left;margin-bottom:4px}
+#about-section .about-flow{display:flex;align-items:center;gap:10px;justify-content:flex-start;flex-wrap:wrap;margin:12px 0 20px}
+#about-section .about-flow>div{flex:none;text-align:left}#about-section .about-flow b{font-size:13px}#about-section .about-flow small{display:block}
+#about-section .about-note{background:none;border:0;border-right:2px solid #41d7ff;padding:0 12px;margin:14px 0;font-size:13px}
+#about-section .about-numbered{padding-right:25px;margin:10px 0 20px;color:#c0d1e7;font-size:15px}#about-section .about-numbered li{margin:8px 0;padding-right:4px}
+@media(max-width:900px){#about-section .about-project{padding:16px}#about-section h2{font-size:23px}#about-section h3{font-size:18px}#about-section .about-flow>span{display:inline}}
