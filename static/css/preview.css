@@ -99,3 +99,14 @@ small,[class$="-ar"],[class*="-ar "],.topbar-title-ar,.nav-label small{font-fami
 #about-section .about-note{background:none;border:0;border-right:2px solid #41d7ff;padding:0 12px;margin:14px 0;font-size:13px}
 #about-section .about-numbered{padding-right:25px;margin:10px 0 20px;color:#c0d1e7;font-size:15px}#about-section .about-numbered li{margin:8px 0;padding-right:4px}
 @media(max-width:900px){#about-section .about-project{padding:16px}#about-section h2{font-size:23px}#about-section h3{font-size:18px}#about-section .about-flow>span{display:inline}}
+
+/* About: plain black reading surface. */
+body:has(#about-section.active-screen) .main-area{background:#000!important}
+#about-section,#about-section .about-project{background:#000!important;box-shadow:none!important;color:#ededed}
+#about-section h2,#about-section h3,#about-section h4{color:#f2f2f2}
+#about-section p,#about-section .about-numbered,#about-section .about-status>div{color:#d2d2d2}
+#about-section .about-kicker,#about-section .about-status b,#about-section .about-flow b,#about-section .about-steps b{color:#f2f2f2}
+#about-section .about-panel{border-color:#292929}
+#about-section .about-flow small,#about-section h3 small,#about-section .about-note{color:#a8a8a8}
+#about-section .about-note{border-color:#777}
+#about-section .about-flow>span{color:#a8a8a8}
