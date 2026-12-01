@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+    <title>AEGIS OS | Visual Preview</title>
+    <link rel="stylesheet" href="static/css/dashboard.css?v=cdo_sidebar_brand_toggle_20260620_204123">
+    <link rel="stylesheet" href="static/css/restored_monitor_pages.css?v=20261022">
+
+
+<style id="cdo-system-settings-control-center-style">
+/* ========== CDO_SYSTEM_SETTINGS_CONTROL_CENTER_STYLE_START ========== */
+#settings-section.active-screen,
+#settings-section[data-cdo-force-visible="1"]{
+    display:block !important;
+    visibility:visible !important;
+    opacity:1 !important;
+    position:relative !important;
+    z-index:40 !important;
+    min-height:calc(100vh - 120px) !important;
+}
+
+#settings-section .cdo-settings-page{
+    display:block !important;
+    visibility:visible !important;
+    opacity:1 !important;
+    padding:24px;
+    color:#eaf7ff;
+}
+
+#settings-section .cdo-settings-hero{
+    display:grid !important;
+    grid-template-columns:1fr 260px;
+    gap:18px;
+    align-items:stretch;
+    padding:22px;
+    border:1px solid rgba(87,210,255,.25);
+    border-radius:24px;
+    background:
+        radial-gradient(circle at 15% 0%, rgba(65,220,255,.20), transparent 32%),
+        radial-gradient(circle at 85% 10%, rgba(140,92,255,.16), transparent 35%),
+        rgba(8,17,32,.74);
+    box-shadow:0 18px 50px rgba(0,0,0,.28), inset 0 0 0 1px rgba(255,255,255,.04);
+}
+
+#settings-section .cdo-settings-kicker{
+    letter-spacing:.18em;
+    font-size:12px;
+    color:#67dcff;
+    font-weight:900;
+}
+
+#settings-section .cdo-settings-hero h2{
+    margin:8px 0 8px;
+    font-size:34px;
+    line-height:1.1;
+}
+
+#settings-section .cdo-settings-hero h2 span{
+    display:block;
+    font-size:18px;
+    color:#b8d7e8;
+    margin-top:6px;
+}
+
+#settings-section .cdo-settings-hero p{
+    margin:0;
+    max-width:760px;
+    color:#9eb7c8;
+    font-size:14px;
+}
+
+#settings-section .cdo-settings-health-card{
+    border:1px solid rgba(111,255,203,.25);
+    border-radius:20px;
+    padding:18px;
+    background:rgba(4,16,22,.72);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    text-align:center;
+}
+
+#settings-section .cdo-settings-health-label{
+    font-size:12px;
+    letter-spacing:.14em;
+    color:#83ffe1;
+    font-weight:900;
+}
+
+#settings-section .cdo-settings-health-score{
+    font-size:46px;
+    font-weight:1000;
+    margin:6px 0;
+    color:#9fffd1;
+}
+
+#settings-section .cdo-settings-health-note{
+    color:#9eb7c8;
+    font-size:12px;
+}
+
+#settings-section .cdo-settings-grid{
+    display:grid !important;
+    grid-template-columns:repeat(4,minmax(160px,1fr));
+    gap:14px;
+    margin-top:18px;
+}
+
+#settings-section .cdo-settings-action{
+    min-height:104px;
+    border-radius:20px;
+    border:1px solid rgba(255,255,255,.14);
+    background:rgba(8,18,34,.78);
+    color:#eaf7ff;
+    cursor:pointer;
+    text-align:left;
+    padding:16px;
+    transition:transform .16s ease, border-color .16s ease, background .16s ease;
+    box-shadow:0 14px 32px rgba(0,0,0,.22);
+}
+
+#settings-section .cdo-settings-action:hover{
+    transform:translateY(-2px);
+    border-color:rgba(99,215,255,.50);
+    background:rgba(13,29,52,.88);
+}
+
+#settings-section .cdo-settings-action strong{
+    display:block;
+    font-size:14px;
+    font-weight:1000;
+    letter-spacing:.03em;
+}
+
+#settings-section .cdo-settings-action small{
+    display:block;
+    margin-top:10px;
+    color:#9eb7c8;
+    font-weight:800;
+}
+
+#settings-section .cdo-settings-action.safe{border-color:rgba(123,255,204,.28)}
+#settings-section .cdo-settings-action.info{border-color:rgba(100,210,255,.30)}
+#settings-section .cdo-settings-action.warn{border-color:rgba(255,207,112,.30)}
+#settings-section .cdo-settings-action.danger{border-color:rgba(255,105,105,.34)}
+#settings-section .cdo-settings-action.shutdown{
+    border-color:rgba(255,75,95,.50);
+    background:linear-gradient(135deg, rgba(56,9,20,.84), rgba(18,14,28,.88));
+}
+
+#settings-section .cdo-settings-panels{
+    display:grid !important;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+    margin-top:18px;
+}
+
+#settings-section .cdo-settings-panel{
+    border:1px solid rgba(87,210,255,.20);
+    border-radius:22px;
+    background:rgba(6,15,30,.72);
+    padding:18px;
+    box-shadow:0 14px 38px rgba(0,0,0,.24);
+}
+
+#settings-section .cdo-settings-panel.wide{
+    grid-column:1 / -1;
+}
+
+#settings-section .cdo-settings-panel h3{
+    margin:0 0 12px;
+    font-size:16px;
+}
+
+#settings-section .cdo-settings-panel h3 small{
+    display:block;
+    color:#9eb7c8;
+    margin-top:4px;
+}
+
+#settings-section .cdo-settings-box,
+#settings-section .cdo-settings-console{
+    min-height:150px;
+    border-radius:16px;
+    background:rgba(0,0,0,.24);
+    border:1px solid rgba(255,255,255,.08);
+    padding:14px;
+    color:#cdeaff;
+    font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    font-size:12px;
+    white-space:pre-wrap;
+    overflow:auto;
+    max-height:330px;
+}
+
+#settings-section .cdo-settings-console{
+    min-height:190px;
+    color:#9fffd1;
+}
+
+@media (max-width:1100px){
+    #settings-section .cdo-settings-hero{grid-template-columns:1fr}
+    #settings-section .cdo-settings-grid{grid-template-columns:repeat(2,minmax(160px,1fr))}
+    #settings-section .cdo-settings-panels{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+    #settings-section .cdo-settings-grid{grid-template-columns:1fr}
+}
+/* ========== CDO_SYSTEM_SETTINGS_CONTROL_CENTER_STYLE_END ========== */
+</style>
+
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="static/css/preview.css"></head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="sidebar-top">
+                <button class="mini-icon menu-icon">☰</button>
+
+                <div class="brand-panel">
+                    <div class="shield-icon">🛡</div>
+                    <div class="brand-text">
+                        <div class="brand-title">CyberDefense OS</div>
+                        <div class="brand-subtitle">AI-Driven Cyber Defense System</div>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                    <button class="nav-item active" data-target="dashboard-section">
+                        <span class="nav-icon">🏠</span>
+                        <span class="nav-label"><strong>Dashboard</strong><small>الرئيسية</small></span>
+                    </button>
+                    <button class="nav-item" data-target="attack-section">
+                        <span class="nav-icon">🛫</span>
+                        <span class="nav-label"><strong>Attack Control</strong><small>التحكم بالهجمات</small></span>
+                    </button>
+                    <button class="nav-item" data-target="risk-section">
+                        <span class="nav-icon">🛡</span>
+                        <span class="nav-label"><strong>Risk Scoring</strong><small>تقييم المخاطر</small></span>
+                    </button>
+                    <button class="nav-item" data-target="ai-section">
+                        <span class="nav-icon">🤖</span>
+                        <span class="nav-label"><strong>AI Analysis</strong><small>تحليل الذكاء الاصطناعي</small></span>
+                    </button>
+                    <button class="nav-item" data-target="response-section">
+                        <span class="nav-icon">⚔</span>
+                        <span class="nav-label"><strong>Response Center</strong><small>مركز الاستجابة</small></span>
+                    </button>
+                    <button class="nav-item" data-target="forensics-section">
+                        <span class="nav-icon">🗂</span>
+                        <span class="nav-label"><strong>Forensics</strong><small>الأدلة الجنائية</small></span>
+                    </button>
+                    <button class="nav-item" data-target="legal-section">
+                        <span class="nav-icon">⚖</span>
+                        <span class="nav-label"><strong>Legal Mapping</strong><small>الربط القانوني</small></span>
+                    </button>
+                    <button class="nav-item" data-target="reports-section">
+                        <span class="nav-icon">📄</span>
+                        <span class="nav-label"><strong>Reports Center</strong><small>مركز التقارير</small></span>
+                    </button>
+                    <button class="nav-item" data-target="settings-section">
+                        <span class="nav-icon">⚙</span>
+                        <span class="nav-label"><strong>System Settings</strong><small>إعدادات النظام</small></span>
+                    </button>
+                    <button class="nav-item" data-target="events-section"><span class="nav-icon">⚡</span><span class="nav-label"><strong>Events Monitor</strong><small>مراقبة الأحداث</small></span></button>
+                    <button class="nav-item" data-target="threat-section"><span class="nav-icon">🛰</span><span class="nav-label"><strong>Threat Intelligence</strong><small>استخبارات التهديدات</small></span></button>
+                    <button class="nav-item" data-target="anomaly-section"><span class="nav-icon">📈</span><span class="nav-label"><strong>Anomaly Detection</strong><small>كشف الشذوذ</small></span></button>
+                </nav>
+
+            <div class="sidebar-footer">
+                <div class="team-card">
+                    <div class="team-avatar">👥</div>
+                    <div class="team-meta">
+                        <div class="team-name">Mohammad & Mais</div>
+                        <div class="team-role">Cyber Defense Team</div>
+                    </div>
+                    <div class="team-crown">👑</div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-area"><div class="preview-banner">AEGIS OS — INTERACTIVE DEMO | Synthetic visual states only. Not connected to the actual OS.</div>
+            <header class="topbar">
+                <div class="topbar-title-wrap">
+                    <div class="topbar-title">
+                        AI-DRIVEN <span>CYBER DEFENSE</span> OPERATING SYSTEM
+                    </div>
+                    <div class="topbar-title-ar">
+                        نظام تشغيل دفاع سيبراني ذاتي مدعوم بالذكاء الاصطناعي
+                    </div>
+                </div>
+
+                <div class="topbar-widgets">
+                    <div class="system-secure-box">
+                        <div class="secure-icon">🟢</div>
+                        <div>
+                            <div class="secure-title" id="systemStatusTop">SYSTEM SECURE</div>
+                            <div class="secure-subtitle">النظام آمن</div>
+                        </div>
+                    </div>
+
+                    <div class="datetime-box">
+                        <div class="live-time" id="topLiveTime">12:00:00 AM</div>
+                        <div class="live-date" id="topLiveDate">1970-01-01</div>
+                        <div class="live-zone" id="topLiveZone">LOCAL</div>
+                    </div>
+
+                    <div class="runtime-box">
+                        <div class="runtime-title">UPTIME</div>
+                        <div class="runtime-value" id="systemUptimeValue">00:00:00</div>
+                        <div class="runtime-subtitle">System Runtime</div>
+                    </div>
+
+                    <div class="theme-switcher">
+                        <button id="lightModeBtn" class="theme-btn">☀ Light Mode</button>
+                        <button id="darkModeBtn" class="theme-btn active">☾ Dark Mode</button>
+                    </div>
+
+                    <div class="toolbar-icons" data-cdo-top-tools="patched-v17">
+                        <button id="topFullscreenBtn" class="tool-btn" type="button" title="Fullscreen">↗</button>
+                        <button id="topAiShortcutBtn" class="tool-btn" type="button" title="AI Analysis">✦</button>
+                        <button id="topSettingsShortcutBtn" class="tool-btn" type="button" title="System Settings">⚙</button>
+                    </div>
+                </div>
+            </header>
+
+            <section id="dashboard-section" class="content-screen active-screen">
+                <section class="stats-grid">
+                    <div class="metric-card blue">
+                        <div class="metric-icon">🔷</div>
+                        <div class="metric-content">
+                            <div class="metric-title">TOTAL EVENTS</div>
+                            <div class="metric-title-ar">إجمالي الأحداث</div>
+                            <div class="metric-value" id="totalEventsValue">0</div>
+                            <div class="metric-side positive" id="normalizedEventsValue">+0</div>
+                        </div>
+                        <div class="mini-wave blue-wave"></div>
+                    </div>
+
+                    <div class="metric-card red">
+                        <div class="metric-icon">🐞</div>
+                        <div class="metric-content">
+                            <div class="metric-title">THREATS DETECTED</div>
+                            <div class="metric-title-ar">التهديدات المكتشفة</div>
+                            <div class="metric-value" id="threatsDetectedValue">0</div>
+                            <div class="metric-side positive" id="threatEnrichmentValue">+0</div>
+                        </div>
+                        <div class="mini-wave red-wave"></div>
+                    </div>
+
+                    <div class="metric-card amber">
+                        <div class="metric-icon">🛡</div>
+                        <div class="metric-content">
+                            <div class="metric-title">RISK SCORE AVG</div>
+                            <div class="metric-title-ar">متوسط درجة المخاطر</div>
+                            <div class="metric-value" id="riskScoreAvgValue">0 / 100</div>
+                            <div class="metric-side amber-text" id="riskScoresValue">Low</div>
+                        </div>
+                        <div class="mini-wave amber-wave"></div>
+                    </div>
+
+                    <div class="metric-card green">
+                        <div class="metric-icon">📋</div>
+                        <div class="metric-content">
+                            <div class="metric-title">RESPONSES EXECUTED</div>
+                            <div class="metric-title-ar">الاستجابات المنفذة</div>
+                            <div class="metric-value" id="responsesExecutedValue">0</div>
+                            <div class="metric-side positive" id="evidenceRecordsValue">+0</div>
+                        </div>
+                        <div class="mini-wave green-wave"></div>
+                    </div>
+
+                    <div class="metric-card neon">
+                        <div class="metric-icon">🔒</div>
+                        <div class="metric-content">
+                            <div class="metric-title">SYSTEM STATUS</div>
+                            <div class="metric-title-ar">حالة النظام</div>
+                            <div class="metric-value neon-text" id="systemStatusValue">SECURE</div>
+                            <div class="metric-side positive" id="forensicTimelinesValue">محمي</div>
+                        </div>
+                        <div class="mini-wave neon-wave"></div>
+                    </div>
+
+                    <div class="metric-card purple">
+                        <div class="metric-icon">✦</div>
+                        <div class="metric-content">
+                            <div class="metric-title">AI CONFIDENCE</div>
+                            <div class="metric-title-ar">ثقة الذكاء الاصطناعي</div>
+                            <div class="metric-value" id="aiConfidenceValue">0%</div>
+                            <div class="metric-side purple-text" id="aiAnalysisValue">Excellent</div>
+                        </div>
+                        <div class="mini-wave purple-wave"></div>
+                    </div>
+                </section>
+
+                <section class="dashboard-grid">
+                    <div class="left-column">
+                        <div class="panel live-map-panel">
+                            <div class="panel-header">
+                                <div>
+                                    <h3>LIVE ATTACK MAP</h3>
+                                    <small>خريطة الهجمات المباشرة</small>
+                                </div>
+                                <div class="live-map-head-right">
+                                    <div class="live-map-badge">
+                                        <span class="live-dot"></span>
+                                        <span>LIVE</span>
+                                    </div>
+                                    <div class="live-counter-box">
+                                        <span>RUN</span>
+                                        <strong id="mapRuntimeValue">00:00:00</strong>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="world-map-box network-radar-box" id="networkRadarBox">
+    <div class="radar-space-bg"></div>
+
+    <div class="network-radar-layout">
+        <div class="radar-core-panel">
+            <div class="radar-hud-top">
+                <div>
+                    <strong>LOCAL NETWORK RADAR</strong>
+                    <small>رادار الشبكات والأجهزة المحيطة</small>
+                </div>
+                <div class="radar-live-chip">
+                    <span></span>
+                    LIVE SCAN
+                </div>
+            </div>
+
+            <div class="radar-stage" id="networkRadarStage">
+                <div class="radar-ring ring-1"></div>
+                <div class="radar-ring ring-2"></div>
+                <div class="radar-ring ring-3"></div>
+                <div class="radar-ring ring-4"></div>
+                <div class="radar-cross x-axis"></div>
+                <div class="radar-cross y-axis"></div>
+                <div class="radar-sweep"></div>
+
+                <div class="radar-center-node">
+                    <span></span>
+                    <strong>YOU</strong>
+                </div>
+
+                <div class="radar-empty-note" id="radarEmptyNote">
+                    Waiting for local scan data
+                    <small>بانتظار بيانات الفحص المحلي</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="radar-side-panel" data-cdo-radar-side="network-devices-only">
+            <div class="radar-status-card">
+                <span class="radar-status-dot"></span>
+                <div>
+                    <strong id="radarStatusText">RADAR ONLINE</strong>
+                    <small id="radarTimestampText">Local scanner ready</small>
+                </div>
+            </div>
+
+            <div class="radar-count-grid radar-count-grid-single">
+                <div>
+                    <span>Network Devices</span>
+                    <strong id="radarDeviceCount">0</strong>
+                </div>
+            </div>
+
+            <div class="radar-list-block radar-list-block-devices-only">
+                <div class="radar-list-title">Connected Network Devices <small>الأجهزة المتصلة بالشبكة</small></div>
+                <div class="radar-list" id="radarDeviceList"></div>
+            </div>
+        </div>
+    </div>
+</div>
+                        </div>
+
+                        <div class="bottom-panels-grid">
+                            <div class="panel list-panel">
+                                <div class="panel-header compact-head">
+                                    <div>
+                                        <h3>RECENT ALERTS</h3>
+                                        <small>التنبيهات الأخيرة</small>
+                                    </div>
+                                    <a class="view-all-link" href="#">View All</a>
+                                </div>
+                                <div class="feed-list" id="alertsList"></div>
+                            </div>
+
+                            <div class="panel list-panel">
+                                <div class="panel-header compact-head">
+                                    <div>
+                                        <h3>THREAT INTELLIGENCE FEED</h3>
+                                        <small>موجز استخبارات التهديدات</small>
+                                    </div>
+                                    <a class="view-all-link" href="#">View All</a>
+                                </div>
+                                <div class="feed-list" id="threatFeedList"></div>
+                            </div>
+
+                            <div class="panel list-panel">
+                                <div class="panel-header compact-head">
+                                    <div>
+                                        <h3>RESPONSE STATUS</h3>
+                                        <small>حالة الاستجابة</small>
+                                    </div>
+                                    <a class="view-all-link" href="#">View All</a>
+                                </div>
+                                <div class="response-status-list" id="responseFeedList"></div>
+                            </div>
+
+                            <div class="panel ai-panel">
+                                <div class="panel-header compact-head">
+                                    <div>
+                                        <h3>AI ASSISTANT</h3>
+                                        <small>المساعد الذكي</small>
+                                    </div>
+                                </div>
+                                <!-- CDO_PATCH_14_AI_CARD_CLEAN_DESCRIPTION_ONLY -->
+                                <div class="assistant-summary-box">
+                                    <p><strong>AI Guidance Bridge</strong></p>
+                                    <p>
+                                        Open the AI Guidance page to review live security analysis,
+                                        incident classification, evidence context, and recommended actions.
+                                    </p>
+                                    <small>
+                                        يفتح صفحة المساعد الذكي لعرض التحليل الأمني، التصنيف، الأدلة، والإجراء المقترح.
+                                    </small>
+                                </div>
+
+                                <button
+                                    type="button"
+                                    id="dashboardAiOpenBtn"
+                                    class="ai-open-card-btn"
+                                    data-target="ai-section"
+                                    style="
+                                        width:100%;
+                                        margin-top:12px;
+                                        padding:10px 12px;
+                                        border:1px solid rgba(65,215,255,0.38);
+                                        border-radius:14px;
+                                        background:linear-gradient(135deg, rgba(65,215,255,0.16), rgba(145,88,255,0.16));
+                                        color:#dff7ff;
+                                        font-weight:800;
+                                        letter-spacing:.4px;
+                                        cursor:pointer;
+                                        box-shadow:0 0 18px rgba(65,215,255,0.12);
+                                    "
+                                >
+                                    Open AI Guidance
+                                    <small style="display:block;color:#91a8d7;font-weight:600;margin-top:3px;">فتح صفحة المساعد الذكي</small>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="right-column">
+                        <div class="panel health-panel">
+                            <div class="panel-header">
+                                <div>
+                                    <h3>SYSTEM HEALTH</h3>
+                                    <small>صحة النظام</small>
+                                </div>
+                            </div>
+
+                            <div class="health-ring-wrap">
+                                <div class="health-ring" id="healthCircle">
+                                    <div class="health-inner">
+                                        <div class="health-percent" id="healthScoreValue">SYNC</div>
+                                        <div class="health-label">SYNCING</div>
+                                        <div class="health-label-ar">مزامنة</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="health-mini-grid">
+                                <div class="health-mini-card"><span>CPU Usage</span><strong id="anomalyResultsValue">--</strong></div>
+                                <div class="health-mini-card"><span>Memory</span><strong id="legalMappingsValue">--</strong></div>
+                                <div class="health-mini-card"><span>Storage</span><strong id="threatMetricValue">--</strong></div>
+                                <div class="health-mini-card"><span>Network</span><strong id="responseMetricValue">--</strong></div>
+                            </div>
+                        </div>
+
+                        <div class="panel quick-panel">
+                            <div class="panel-header">
+                                <div>
+                                    <h3>QUICK ACTIONS</h3>
+                                    <small>إجراءات سريعة</small>
+                                </div>
+                            </div>
+
+                            <div class="quick-actions-grid" data-cdo-quick-actions="patched-v15">
+                                <button id="quickScanSystemBtn" class="quick-btn green" type="button" data-cdo-quick-action="scan-system">
+                                    <span class="btn-icon">🔍</span>
+                                    <span>Scan System<small>فحص النظام</small></span>
+                                </button>
+
+                                <button id="quickBlockIpBtn" class="quick-btn blue" type="button" data-cdo-quick-action="go-block-ip">
+                                    <span class="btn-icon">🛡</span>
+                                    <span>Block IP<small>حظر IP</small></span>
+                                </button>
+
+                                <button id="quickEmergencyBtn" class="quick-btn amber" type="button" data-cdo-quick-action="go-emergency-stop">
+                                    <span class="btn-icon">⏰</span>
+                                    <span>Emergency<small>طوارئ</small></span>
+                                </button>
+
+                                <button id="quickGenerateReportBtn" class="quick-btn purple" type="button" data-cdo-quick-action="go-reports">
+                                    <span class="btn-icon">📈</span>
+                                    <span>Generate Report<small>إنشاء تقرير</small></span>
+                                </button>
+                            </div>
+
+                            <div id="quickActionsStatus" style="
+                                margin-top:10px;
+                                padding:8px 10px;
+                                border:1px solid rgba(255,255,255,0.10);
+                                border-radius:12px;
+                                background:rgba(5,12,32,0.35);
+                                color:#91a8d7;
+                                font-size:12px;
+                                line-height:1.45;
+                            ">
+                                Quick actions ready <small style="display:block;color:#6f83ad;">الأزرار السريعة جاهزة</small>
+                            </div>
+                        </div>
+
+                        <div class="panel mode-panel">
+                            <div class="panel-header">
+                                <div>
+                                    <h3>OPERATION MODE</h3>
+                                    <small>وضع التشغيل</small>
+                                </div>
+                            </div>
+
+                            <div class="mode-buttons">
+                                <button class="mode-btn auto-mode active">
+                                    <span class="mode-icon">✈</span>
+                                    <span>AUTO MODE<small>تلقائي</small></span>
+                                </button>
+                                <button class="mode-btn guided-mode">
+                                    <span class="mode-icon">👤</span>
+                                    <span>GUIDED MODE<small>إرشادي</small></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="footer-strip">
+                    <div class="footer-tile">
+                        <span class="footer-icon">🔒</span>
+                        <div><strong>SECURE CONNECTION</strong><small>Visual preview</small></div>
+                    </div>
+                    <div class="footer-tile">
+                        <span class="footer-icon">🔗</span>
+                        <div><strong>PROTOCOL</strong><small>Not assessed</small></div>
+                    </div>
+                    <div class="footer-tile">
+                        <span class="footer-icon">🛡</span>
+                        <div><strong>ENCRYPTION</strong><small>Not assessed</small></div>
+                    </div>
+                    <div class="footer-tile beam-tile">
+                        <div><strong>DATA FLOW</strong><small>Encrypted & Secure</small></div>
+                    </div>
+                    <div class="footer-tile">
+                        <span class="footer-icon">📶</span>
+                        <div><strong>NETWORK STATUS</strong><small>Optimal</small></div>
+                    </div>
+                    <div class="footer-tile">
+                        <span class="footer-icon">☁</span>
+                        <div><strong>CLOUD STATUS</strong><small>Connected</small></div>
+                    </div>
+                </section>
+            </section>
+
+            <section id="events-section" class="content-screen">
+
+<div class="cdo-restored-page" data-monitor-page="events">
+  <header class="cdo-restored-head">
+    <div><span class="cdo-restored-kicker">EVENT MONITOR</span><h2>EVENTS MONITOR <small>مراقبة الأحداث</small></h2>
+      <p>معاينة بصرية للواجهة، دون بيانات تشغيلية.</p></div>
+    <div class="cdo-restored-actions"><button type="button" data-monitor-action="pause">Pause <small>إيقاف التحديث</small></button><button type="button" data-monitor-action="refresh">↻ Refresh <small>تحديث</small></button><button type="button" data-monitor-action="export">↓ Export JSON <small>تصدير الظاهر</small></button></div>
+  </header>
+  <div class="cdo-restored-stats">
+    <div class="cdo-restored-stat"><span>Normalized Events</span><b data-monitor-metric="normalized">—</b><small>الأحداث المعيارية</small></div>
+    <div class="cdo-restored-stat"><span>Raw Events</span><b data-monitor-metric="raw">—</b><small>الأحداث الخام</small></div>
+    <div class="cdo-restored-stat"><span>Loaded Records</span><b data-monitor-metric="loaded">—</b><small>السجلات المعروضة</small></div>
+  </div>
+  <div class="cdo-restored-toolbar">
+    <label>Search <input data-monitor-filter="search" type="search" placeholder="Source IP / Event / Details" autocomplete="off"></label>
+    <label>Severity <select data-monitor-filter="severity"><option value="">All</option><option>CRITICAL</option><option>HIGH</option><option>MEDIUM</option><option>LOW</option><option>UNKNOWN</option></select></label>
+    <label>Protocol <select data-monitor-filter="protocol"><option value="">All</option><option>TCP</option><option>UDP</option><option>ICMP</option><option>ARP</option><option>DNS</option><option>UNKNOWN</option></select></label>
+  </div>
+  <div class="cdo-restored-panel"><div class="cdo-restored-panel-head"><h3>LIVE DATABASE EVENTS <small>الأحداث المسجّلة</small></h3><span data-monitor-state>لم يبدأ التحميل</span></div>
+    <div class="cdo-restored-scroll"><table><thead><tr><th>Time</th><th>Source IP</th><th>Target IP</th><th>Protocol</th><th>Event Type</th><th>Severity</th><th>Status</th><th>Details</th></tr></thead><tbody data-monitor-body><tr><td colspan="8">—</td></tr></tbody></table></div>
+  </div>
+  <div class="cdo-restored-panel"><div class="cdo-restored-panel-head"><h3>EVENT DETAILS <small>تفاصيل الحدث المحدد</small></h3><span>Read only</span></div><pre data-monitor-details>حدد حدثًا من الجدول لاستعراض حقوله المسجلة.</pre></div>
+  <footer data-monitor-provenance>Source: normalized_events + raw_events • عرض قراءة فقط</footer>
+</div>
+
+            </section>
+
+            <section id="threat-section" class="content-screen">
+
+<div class="cdo-restored-page" data-monitor-page="threats">
+  <header class="cdo-restored-head"><div><span class="cdo-restored-kicker">THREAT INTELLIGENCE</span><h2>THREAT INTELLIGENCE <small>استخبارات التهديدات</small></h2><p>معاينة بصرية لسجلات التهديدات.</p></div>
+    <div class="cdo-restored-actions"><button type="button" data-monitor-action="refresh">↻ Refresh <small>تحديث</small></button><button type="button" data-monitor-action="export">↓ Export JSON <small>تصدير الظاهر</small></button></div>
+  </header>
+  <div class="cdo-restored-stats"><div class="cdo-restored-stat"><span>Indicators</span><b data-monitor-metric="indicators">—</b><small>المؤشرات المسجلة</small></div><div class="cdo-restored-stat"><span>Threat Matches</span><b data-monitor-metric="matches">—</b><small>المطابقات المسجلة</small></div><div class="cdo-restored-stat"><span>Loaded Records</span><b data-monitor-metric="loaded">—</b><small>المعروض حاليًا</small></div></div>
+  <div class="cdo-restored-toolbar"><label>Search <input type="search" data-monitor-filter="search" placeholder="Indicator / Description" autocomplete="off"></label><label>Type <select data-monitor-filter="kind"><option value="">All</option><option value="indicator">Indicator</option><option value="match">Match</option></select></label></div>
+  <div class="cdo-restored-panel"><div class="cdo-restored-panel-head"><h3>THREAT DATA <small>سجلات استخبارات التهديدات</small></h3><span data-monitor-state>لم يبدأ التحميل</span></div><div class="cdo-restored-scroll"><table><thead><tr><th>Indicator</th><th>Type</th><th>Threat Level</th><th>Evidence</th><th>Recorded</th><th>Details</th></tr></thead><tbody data-monitor-body><tr><td colspan="6">—</td></tr></tbody></table></div></div>
+  <div class="cdo-restored-panel"><div class="cdo-restored-panel-head"><h3>INTELLIGENCE DETAILS <small>تفاصيل المصدر</small></h3></div><pre data-monitor-details>حدد سجلًا من الجدول لعرض مصدره وحقوله.</pre></div>
+  <footer data-monitor-provenance>Source: threat_intel + threat_matches • لا توجد مؤشرات مولّدة</footer>
+</div>
+
+            </section>
+
+            <section id="anomaly-section" class="content-screen">
+
+<div class="cdo-restored-page" data-monitor-page="anomalies">
+  <header class="cdo-restored-head"><div><span class="cdo-restored-kicker">ANOMALY DETECTION</span><h2>ANOMALY DETECTION <small>كشف الشذوذ</small></h2><p>معاينة بصرية، لا يتم تشغيل نموذج.</p></div><div class="cdo-restored-actions"><button type="button" data-monitor-action="refresh">↻ Refresh <small>تحديث</small></button><button type="button" data-monitor-action="export">↓ Export JSON <small>تصدير الظاهر</small></button></div></header>
+  <div class="cdo-restored-stats"><div class="cdo-restored-stat"><span>Anomaly Results</span><b data-monitor-metric="anomalies">—</b><small>نتائج الكشف</small></div><div class="cdo-restored-stat"><span>Normalized Events</span><b data-monitor-metric="normalized_events">—</b><small>الأحداث المعيارية</small></div><div class="cdo-restored-stat"><span>Loaded Records</span><b data-monitor-metric="loaded">—</b><small>السجلات المعروضة</small></div></div>
+  <div class="cdo-restored-toolbar"><label>Search <input type="search" data-monitor-filter="search" placeholder="Model / Event / Status" autocomplete="off"></label><label>Classification <select data-monitor-filter="kind"><option value="">All results</option><option value="anomaly">Anomaly</option><option value="normal">Normal</option></select></label></div>
+  <div class="cdo-restored-panel"><div class="cdo-restored-panel-head"><h3>ANALYSIS RESULTS <small>نتائج التحليل المسجلة</small></h3><span data-monitor-state>لم يبدأ التحميل</span></div><div class="cdo-restored-scroll"><table><thead><tr><th>Time</th><th>Model</th><th>Classification</th><th>Score</th><th>Source IP</th><th>Event</th><th>Details</th></tr></thead><tbody data-monitor-body><tr><td colspan="7">—</td></tr></tbody></table></div></div>
+  <div class="cdo-restored-panel"><div class="cdo-restored-panel-head"><h3>MODEL EVIDENCE <small>أدلة النتيجة</small></h3></div><pre data-monitor-details>حدد نتيجة لعرض خصائصها ومصدر الحدث.</pre></div>
+  <footer data-monitor-provenance>Source: anomaly_results + normalized_events • لا يتم استنتاج دقة نموذج من هذه الصفحة</footer>
+</div>
+
+            </section>
+
+            <section id="risk-section" class="content-screen">
+                <div class="cdo-risk-center">
+                    <div class="cdo-risk-header">
+                        <h2>RISK SCORING CENTER <small>مركز تقييم المخاطر</small></h2>
+                    </div>
+
+                    <div class="cdo-risk-cards">
+                        <div class="cdo-risk-card blue">
+                            <div class="cdo-risk-icon risk-icon-target"></div>
+                            <div>
+                                <h3>ATTACK TYPE <small>نوع الهجوم</small></h3>
+                                <b id="riskAttackType">UNKNOWN</b>
+                            </div>
+                        </div>
+
+                        <div class="cdo-risk-card green">
+                            <div class="cdo-risk-icon risk-icon-shield"></div>
+                            <div>
+                                <h3>RISK LEVEL <small>مستوى الخطورة</small></h3>
+                                <b id="riskLevelValue">LOW</b>
+                            </div>
+                        </div>
+
+                        <div class="cdo-risk-card orange">
+                            <div class="cdo-risk-icon risk-icon-chart"></div>
+                            <div>
+                                <h3>RISK SCORE <small>درجة الخطورة</small></h3>
+                                <b id="riskScoreValue">0</b>
+                            </div>
+                        </div>
+
+                        <div class="cdo-risk-card emerald">
+                            <div class="cdo-risk-icon risk-icon-users"></div>
+                            <div>
+                                <h3>TOTAL DETECTIONS <small>إجمالي الاكتشافات</small></h3>
+                                <b id="riskDetectionsValue">0</b>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cdo-risk-panel">
+                        <h3>LIVE RISK ASSESSMENT <small>التقييم اللحظي للمخاطر</small></h3>
+
+                        <div class="cdo-risk-assessment">
+                            <div><span class="risk-mini-icon risk-icon-target"></span><p>Attack Type<small>نوع الهجوم</small></p><b id="riskSummaryAttack">-</b></div>
+                            <div><span class="risk-mini-icon risk-icon-shield"></span><p>Risk Level<small>مستوى الخطورة</small></p><b id="riskSummaryLevel">-</b></div>
+                            <div><span class="risk-mini-icon risk-icon-chart"></span><p>Risk Score<small>درجة الخطورة</small></p><b id="riskSummaryScore">-</b></div>
+                            <div><span class="risk-mini-icon risk-icon-users"></span><p>Detections<small>عدد الاكتشافات</small></p><b id="riskSummaryDetections">0</b></div>
+                            <div><span class="risk-mini-icon risk-icon-check"></span><p>Recommendation<small>التوصية</small></p><b id="riskSummaryRecommendation">Continue Monitoring</b></div>
+                        </div>
+                    </div>
+
+                    <div class="cdo-risk-panel">
+                        <div class="cdo-risk-results-head"><h3>LATEST RISK RESULTS <small>آخر نتائج تقييم المخاطر</small></h3><button id="clearRiskResultsBtn" type="button" class="ref-clear">CLEAR RISK RESULTS</button></div>
+
+                        <table class="cdo-risk-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>RISK SCORE<br><small>درجة الخطورة</small></th>
+                                    <th>RISK LEVEL<br><small>مستوى الخطورة</small></th>
+                                    <th>TIME<br><small>الوقت</small></th>
+                                </tr>
+                            </thead>
+                            <tbody id="riskResultsTable">
+                                <tr><td colspan="4">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="response-section" class="content-screen">
+                <div class="cdo-response-center">
+                    <div class="cdo-response-header">
+                        <div>
+                            <h2>RESPONSE CENTER <small>مركز الاستجابة</small></h2>
+                            <p>Live response decision, mitigation readiness, and guided execution handoff <small>قرار الاستجابة اللحظي وتسليم التنفيذ الموجّه</small></p>
+                        </div>
+                        <button id="openResponseActionsBtn" class="cdo-response-main-btn" type="button">
+                            OPEN RESPONSE ACTIONS
+                            <small>فتح خيارات الاستجابة</small>
+                        </button>
+                    </div>
+
+                    <div class="cdo-response-cards">
+                        <div class="cdo-response-card green">
+                            <i class="cdo-rsp-icon target"></i>
+                            <h3>RECOMMENDED ACTION <small>الإجراء المقترح</small></h3>
+                            <b id="rspRecommendedAction">NO ACTION</b>
+                            <em id="rspRecommendedSub">No active threat</em>
+                        </div>
+
+                        <div class="cdo-response-card violet">
+                            <i class="cdo-rsp-icon mode"></i>
+                            <h3>RESPONSE MODE <small>وضع الاستجابة</small></h3>
+                            <b id="rspMode">GUIDED</b>
+                            <em>User assisted</em>
+                        </div>
+
+                        <div class="cdo-response-card orange">
+                            <i class="cdo-rsp-icon pulse"></i>
+                            <h3>EXECUTION STATUS <small>حالة التنفيذ</small></h3>
+                            <b id="rspExecutionStatus">IDLE</b>
+                            <em id="rspExecutionSub">Awaiting threat</em>
+                        </div>
+
+                        <div class="cdo-response-card blue">
+                            <i class="cdo-rsp-icon host"></i>
+                            <h3>TARGET HOST <small>الجهاز المستهدف</small></h3>
+                            <b id="rspTargetHost">-</b>
+                            <em id="rspTargetIp">No target</em>
+                        </div>
+                    </div>
+
+                    <div class="cdo-response-grid">
+                        <div class="cdo-response-panel decision">
+                            <h3>LIVE RESPONSE DECISION <small>قرار الاستجابة اللحظي</small></h3>
+                            <div class="cdo-response-decision">
+                                <div><span>Threat Type</span><small>نوع التهديد</small><b id="rspThreatType">NO ACTIVE THREAT</b></div>
+                                <div><span>Risk Level</span><small>مستوى الخطورة</small><b id="rspRiskLevel">LOW</b></div>
+                                <div><span>Risk Score</span><small>درجة الخطورة</small><b id="rspRiskScore">0</b></div>
+                                <div><span>AI Confidence</span><small>ثقة التحليل</small><b id="rspConfidence">0%</b></div>
+                            </div>
+                            <div class="cdo-response-reason" id="rspReason">
+                                No active threat requiring response.
+                                <small>لا يوجد تهديد نشط يحتاج استجابة.</small>
+                            </div>
+                        </div>
+
+                        <div class="cdo-response-panel handoff">
+                            <h3>EXECUTION HANDOFF <small>تسليم التنفيذ</small></h3>
+                            <p>
+                                Response actions are synchronized with Attack Control.
+                                <small>إجراءات الاستجابة مربوطة مع صفحة التحكم بالهجمات.</small>
+                            </p>
+                            <button id="openResponseActionsBtn2" class="cdo-response-handoff-btn" type="button">
+                                GO TO ATTACK CONTROL ACTIONS
+                                <small>الانتقال لأزرار التنفيذ</small>
+                            </button>
+                        </div>
+
+                        <div class="cdo-response-panel timeline">
+                            <h3>RESPONSE TIMELINE <small>خط سير الاستجابة</small></h3>
+                            <div class="cdo-rsp-timeline">
+                                <div><i></i><b>DETECTED</b><small>تم الاكتشاف</small></div>
+                                <div><i></i><b>RISK SCORED</b><small>تم تقييم الخطر</small></div>
+                                <div><i></i><b>AI ANALYZED</b><small>تم التحليل</small></div>
+                                <div><i></i><b>RESPONSE READY</b><small>جاهز للاستجابة</small></div>
+                                <div><i></i><b>EXECUTION</b><small>التنفيذ</small></div>
+                            </div>
+                        </div>
+
+                        <div class="cdo-response-panel summary">
+                            <h3>AI RESPONSE GUIDANCE <small>توجيه الاستجابة الذكي</small></h3>
+                            <div id="rspGuidance">
+                                Start an attack from Attack Control to generate a live response recommendation.
+                                <small>ابدأ هجومًا من صفحة التحكم بالهجمات لتوليد توصية استجابة مباشرة.</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cdo-response-panel log">
+                        <h3>EXECUTION LOG <small>سجل التنفيذ</small></h3>
+                        <table class="cdo-response-table">
+                            <thead>
+                                <tr>
+                                    <th>ACTION<br><small>الإجراء</small></th>
+                                    <th>TARGET<br><small>الهدف</small></th>
+                                    <th>STATUS<br><small>الحالة</small></th>
+                                    <th>TIME<br><small>الوقت</small></th>
+                                </tr>
+                            </thead>
+                            <tbody id="rspExecutionLog">
+                                <tr>
+                                    <td colspan="4">No response action executed yet<br><small>لم يتم تنفيذ أي إجراء استجابة بعد</small></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="forensics-section" class="content-screen">
+                <div class="fx2-wrap">
+                    <div class="fx2-hero">
+                        <div>
+                            <h2>FORENSIC CASE CENTER <small>مركز التحقيق الجنائي الرقمي</small></h2>
+                            <p>Attacker, victim, evidence, URL/file inspection, and forensic timeline in one investigation view <small>عرض جنائي موحد للمهاجم والهدف والأدلة والفحص الآمن</small></p>
+                        </div>
+                        <button id="forensicsRefreshBtn" class="fx2-btn">REFRESH CASE <small>تحديث القضية</small></button>
+                    </div>
+
+                    <div class="fx2-summary">
+                        <div class="fx2-case-card red"><i class="fx2-ico attacker"></i><span>CASE SEVERITY</span><b>HIGH</b><small>خطورة القضية</small></div>
+                        <div class="fx2-case-card cyan"><i class="fx2-ico vault"></i><span>EVIDENCE</span><b id="forensicsEvidenceCount">0</b><small>الأدلة</small></div>
+                        <div class="fx2-case-card orange"><i class="fx2-ico timeline"></i><span>TIMELINE</span><b id="forensicsTimelineCount">0</b><small>الخط الزمني</small></div>
+                        <div class="fx2-case-card green"><i class="fx2-ico integrity"></i><span>INTEGRITY</span><b id="forensicsIntegrityStatus">OK</b><small>سلامة الأدلة</small></div>
+                    </div>
+
+                    <div class="fx2-devices">
+                        <div class="fx2-device fx2-attacker">
+                            <div class="fx2-device-head">
+                                <i class="fx2-big-device danger"></i>
+                                <div><h3>ATTACKER DEVICE <small>جهاز المهاجم</small></h3><p>Source forensic identity</p></div>
+                            </div>
+                            <div id="forensicsSourceProfile" class="fx2-device-data"></div>
+                        </div>
+
+                        <div class="fx2-link-beam">
+                            <span></span><b>ATTACK VECTOR</b><small>مسار الهجوم</small>
+                        </div>
+
+                        <div class="fx2-device fx2-target">
+                            <div class="fx2-device-head">
+                                <i class="fx2-big-device target"></i>
+                                <div><h3>TARGET DEVICE <small>الجهاز المستهدف</small></h3><p>Victim impact profile</p></div>
+                            </div>
+                            <div id="forensicsTargetProfile" class="fx2-device-data"></div>
+                        </div>
+                    </div>
+
+                    <div class="fx2-main-grid">
+                        <div class="fx2-panel fx2-vault">
+                            <div class="fx2-panel-title">
+                                <h3>DIGITAL EVIDENCE VAULT <small>خزنة الأدلة الرقمية</small></h3>
+                                <span id="forensicsLastUpdated">--</span>
+                            </div>
+                            <div class="fx2-evidence-list" id="forensicsEvidenceTable"></div>
+                        </div>
+
+                        <div class="fx2-panel fx2-url-panel">
+                            <h3>URL SAFETY CHECK <small>فحص الروابط</small></h3>
+                            <div class="fx2-url-row">
+                                <input id="forensicsUrlInput" type="text" placeholder="https://example.com/suspicious-link" autocomplete="off">
+                                <button id="forensicsAnalyzeUrlBtn" type="button">SCAN</button>
+                            </div>
+                            <div id="forensicsUrlResult" class="fx2-result"></div>
+                        </div>
+
+                        <div class="fx2-panel fx2-file-panel">
+                            <h3>FILE INSPECTION LAB <small>فحص الملفات قبل فتحها</small></h3>
+                            <input id="forensicsFileInput" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.gif,.txt,.json,.log,.zip" hidden>
+                            <button id="forensicsFilePickBtn" class="fx2-file-drop" type="button">
+                                <span class="cdo-fx-drop-icon"></span>
+                                <span class="cdo-fx-drop-title">Drag &amp; Drop File Here</span>
+                                <span class="cdo-fx-drop-ar">اسحب وأفلت الملف هنا</span>
+                                <small class="cdo-fx-drop-browse">or click to browse</small>
+                                <span class="cdo-fx-drop-ar2">أو اضغط لاختيار ملف من النظام</span>
+                                <span class="cdo-fx-drop-meta">Local inspection: Type • Size • SHA256</span>
+                            </button>
+                            <div id="forensicsFileResult" class="fx2-result"></div>
+                        </div>
+
+                        <div class="fx2-panel fx2-time">
+                            <h3>FORENSIC TIMELINE <small>الخط الزمني الجنائي</small></h3>
+                            <div id="forensicsTimelineList" class="fx2-timeline"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="legal-section" class="content-screen">
+                <div class="lm-wrap">
+                    <div class="lm-head">
+                        <div class="lm-badge">⚖</div>
+                        <div>
+                            <h2>LEGAL MAPPING <small>الربط القانوني</small></h2>
+                            <p>Map cyber incidents to Jordanian Cybercrime Law and generate legal recommendations</p>
+                        </div>
+                    </div>
+
+                    <div class="lm-cards">
+                        <div class="lm-card"><i>📄</i><span>LEGAL CASES<small>القضايا القانونية</small></span><b id="legalCasesCount">0</b><em>Live Cases</em></div>
+                        <div class="lm-card green"><i>🏛</i><span>APPLICABLE ARTICLES<small>المواد القانونية المطابقة</small></span><b id="legalArticlesCount">0</b><em>Live Articles</em></div>
+                        <div class="lm-card red"><i>⚠</i><span>HIGHEST SEVERITY<small>أعلى مستوى حالة</small></span><b id="legalHighestSeverity">LOW</b><em>Live Severity</em></div>
+                        <div class="lm-card gold"><i>🔗</i><span>EVIDENCE LINKED<small>الأدلة المرتبطة</small></span><b id="legalEvidenceCount">0</b><em>Live Evidence</em></div>
+                    </div>
+
+                    <div class="lm-grid">
+                        <div class="lm-panel">
+                            <h3>JORDAN CYBERCRIME LAW MAPPING <small>الربط مع قانون الجرائم الإلكترونية الأردني</small></h3>
+                            <table class="lm-table">
+                                <thead><tr><th>Threat / Incident</th><th>Classification</th><th>Article</th><th>Severity</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Unauthorized Access<small>دخول غير مصرح به</small></td><td>Access Crime<small>جرائم الدخول</small></td><td>Unverified<small>غير محققة</small></td><td><span class="lm-pill high">HIGH</span></td></tr>
+                                    <tr><td>Malware Execution<small>تنفيذ برمجيات خبيثة</small></td><td>System Interference<small>التلاعب بالأنظمة</small></td><td>Unverified<small>غير محققة</small></td><td><span class="lm-pill high">HIGH</span></td></tr>
+                                    <tr><td>Data Exfiltration<small>تسريب البيانات</small></td><td>Data Breach<small>انتهاك البيانات</small></td><td>Unverified<small>غير محققة</small></td><td><span class="lm-pill critical">CRITICAL</span></td></tr>
+                                    <tr><td>DDoS Attack<small>هجوم حجب الخدمة</small></td><td>Service Disruption<small>تعطيل الخدمة</small></td><td>Unverified<small>غير محققة</small></td><td><span class="lm-pill high">HIGH</span></td></tr>
+                                    <tr><td>Phishing Attempt<small>محاولة تصيد</small></td><td>Fraud & Deception<small>احتيال إلكتروني</small></td><td>Unverified<small>غير محققة</small></td><td><span class="lm-pill medium">MEDIUM</span></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="lm-panel">
+                            <h3>⚖ LEGAL DECISION ENGINE <small>محرك القرار القانوني</small></h3>
+                            <div class="lm-decision"><i>📘</i><span>Incident Classification<small>التصنيف القانوني</small></span><b>Unauthorized Access<small>دخول غير مصرح به</small></b></div>
+                            <div class="lm-decision"><i>📗</i><span>Recommended Article<small>المادة المقترحة</small></span><b>Unverified<small>غير محققة</small></b></div>
+                            <div class="lm-decision"><i>🚨</i><span>Legal Risk<small>المخاطر القانونية</small></span><b class="danger">High<small>عالية</small></b></div>
+                            <div class="lm-decision"><i>🛡</i><span>Evidence Sufficiency<small>كفاية الأدلة</small></span><b class="warn">Not measured<small>غير مقاسة</small></b></div>
+                            <button id="generateLegalReportBtn" class="lm-btn" type="button">Generate Legal Report — إنشاء تقرير قانوني</button>
+                        </div>
+                    </div>
+
+                    <div class="lm-bottom">
+                        <div class="lm-panel">
+                            <h3>EVIDENCE CHAIN <small>سلسلة الأدلة القانونية</small></h3>
+                            <div class="lm-chain">
+                                <div>🗓<b>Event<small>الحدث</small></b></div><span>→</span>
+                                <div>🌐<b>Threat Intel<small>الاستخبارات</small></b></div><span>→</span>
+                                <div>🛡<b>Risk Score<small>تقييم المخاطر</small></b></div><span>→</span>
+                                <div>⚡<b>Response<small>الاستجابة</small></b></div><span>→</span>
+                                <div>🗂<b>Evidence<small>الأدلة</small></b></div><span>→</span>
+                                <div>⚖<b>Jordan Law<small>الربط القانوني</small></b></div>
+                            </div>
+                        </div>
+
+                        <div class="lm-panel">
+                            <h3>AI LEGAL GUIDANCE <small>التوجيه القانوني بالذكاء الاصطناعي</small></h3>
+                            <div class="lm-ai">
+                                <div><b>Classification:</b><p>Unauthorized Access</p><small>دخول غير مصرح به</small></div>
+                                <div><b>Suggested Action:</b><p>✓ Preserve Logs<br>✓ Collect Evidence<br>✓ Generate Report</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="ai-section" class="content-screen">
+                <div class="cdo-ai-center">
+                    <div class="cdo-ai-header">
+                        <div>
+                            <h2>AI ANALYSIS CENTER <small>مركز تحليل الذكاء الاصطناعي</small></h2>
+                            <p>Live SDN intelligence, threat interpretation, evidence reasoning, and recommended action <small>تحليل لحظي مبني على بيانات الهجوم والأدلة</small></p>
+                        </div>
+                        <button id="openAiIntelFromAiScreenBtn" class="cdo-ai-action" type="button">
+                            OPEN TACTICAL ANALYSIS
+                            <small>فتح التحليل التكتيكي</small>
+                        </button>
+                    </div>
+
+                    <div class="cdo-ai-cards">
+                        <div class="cdo-ai-card violet">
+                            <span class="cdo-ai-orb"></span>
+                            <h3>AI STATUS <small>حالة الذكاء الاصطناعي</small></h3>
+                            <b id="aiPageStatus">IDLE</b>
+                        </div>
+
+                        <div class="cdo-ai-card cyan">
+                            <span class="cdo-ai-orb"></span>
+                            <h3>ATTACK TYPE <small>نوع الهجوم</small></h3>
+                            <b id="aiPageAttackType">NO ACTIVE THREAT</b>
+                        </div>
+
+                        <div class="cdo-ai-card orange">
+                            <span class="cdo-ai-orb"></span>
+                            <h3>RISK SCORE <small>درجة الخطورة</small></h3>
+                            <b id="aiPageRiskScore">0</b>
+                        </div>
+
+                        <div class="cdo-ai-card green">
+                            <span class="cdo-ai-orb"></span>
+                            <h3>CONFIDENCE <small>نسبة الثقة</small></h3>
+                            <b id="aiPageConfidence">0%</b>
+                        </div>
+                    </div>
+
+                    <div class="cdo-ai-grid">
+                        <div class="cdo-ai-panel main">
+                            <h3>AI THREAT INTERPRETATION <small>تفسير التهديد بالذكاء الاصطناعي</small></h3>
+                            <div class="cdo-ai-summary" id="aiPageSummary">
+                                No active threat available for AI analysis.
+                                <small>لا يوجد تهديد نشط ليتم تحليله.</small>
+                            </div>
+                        </div>
+
+                        <div class="cdo-ai-panel">
+                            <h3>THREAT CATEGORY <small>تصنيف التهديد</small></h3>
+                            <b id="aiPageThreatCategory">Waiting for Attack Control Runtime</b>
+                        </div>
+
+                        <div class="cdo-ai-panel">
+                            <h3>RECOMMENDED ACTION <small>الإجراء المقترح</small></h3>
+                            <b id="aiPageRecommendation">No action required</b>
+                        </div>
+
+                        <div class="cdo-ai-panel">
+                            <h3>EVIDENCE SOURCE <small>مصدر الأدلة</small></h3>
+                            <b id="aiPageEvidence">Runtime State + SDN Telemetry</b>
+                        </div>
+
+                        <div class="cdo-ai-panel">
+                            <h3>MITIGATION STAGE <small>مرحلة المعالجة</small></h3>
+                            <b id="aiPageMitigation">Idle Monitoring</b>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            
+<section id="attack-section" class="content-screen">
+<!-- EXACT_ATTACK_CONTROL_SCREEN_V2 -->
+
+
+
+
+<section class="exact-attack-wrap ref-attack-console" id="attackControlV2">
+
+    <div class="ref-attack-title-row">
+        <div>
+            <h2>Attack Control <small>(التحكم بالهجمات)</small></h2>
+            <p>Visual simulation of the original SDN interface <small>محاكاة بصرية للواجهة الأصلية</small></p>
+        </div>
+        <div class="ref-top-status">
+            <div class="ref-status-card secure"><b>SYSTEM SECURE</b><small>النظام آمن</small></div>
+            <div class="ref-status-card ai"><b>AI ACTIVE</b><small>الذكاء الاصطناعي نشط</small></div>
+            <button id="attackPageFullscreenBtn" class="ref-fullscreen-main">⛶</button>
+        </div>
+    </div>
+
+    <div class="ref-infra">
+        <h3>SDN INFRASTRUCTURE STATUS <small>حالة البنية التحتية</small></h3>
+        <div class="ref-infra-grid">
+            <div><span>CONTROLLER <small>الكونترولر</small></span><b id="proControllerState">CHECKING</b><em>Virtual controller</em></div>
+            <div><span>MININET <small>مينينت</small></span><b id="proTopologyState">CHECKING</b><em>8 Hosts, 4 Switches</em></div>
+            <div><span>OVS SWITCHES <small>المبدلات</small></span><b id="proSwitchCount">0</b><em>Active Switches</em></div>
+            <div><span>CONNECTED HOSTS <small>المضيفات المتصلة</small></span><b id="proHostCount">0</b><em>Active Hosts</em></div>
+            <div><span>TOPOLOGY STATUS <small>حالة الطوبولوجي</small></span><b id="proTopologyStatusText">CHECKING</b><em>Custom Topology</em></div>
+            <div><span>LINKS <small>الروابط</small></span><b id="proLinkCount">0</b><em>Active Links</em></div>
+            <div><span>UPTIME <small>وقت التشغيل</small></span><b id="proUptime">00:00:00</b><em>Controller Uptime</em></div>
+        </div>
+    </div>
+
+    <div class="ref-main-grid">
+
+        <div class="ref-panel ref-left">
+            <h3>ATTACK SELECTION <small>اختيار نوع الهجوم</small></h3>
+
+            <label>SELECT ATTACK TYPE <small>اختر نوع الهجوم</small></label>
+            <select id="attackTypeSelect" class="exact-input">
+                <option value="icmp">DDoS - ICMP Flood</option>
+                <option value="tcp_syn">DDoS - TCP SYN Flood</option>
+                <option value="udp">DDoS - UDP Flood</option>
+                <option value="port_scan">Port Scan</option>
+                <option value="arp_spoof">ARP Spoof</option>
+                <option value="dns_spoof">DNS Spoof</option>
+            </select>
+
+            <label>AVAILABLE ATTACKS <small>الهجمات المتاحة</small></label>
+            <div class="ref-attack-list">
+                <button class="active" data-type="icmp"><i class="atk-icon icmp"></i>ICMP Flood</button>
+                <button data-type="tcp_syn"><i class="atk-icon tcp"></i>TCP SYN Flood</button>
+                <button data-type="udp"><i class="atk-icon udp"></i>UDP Flood</button>
+                <button data-type="port_scan"><i class="atk-icon scan"></i>Port Scan</button>
+                <button data-type="arp_spoof"><i class="atk-icon arp"></i>ARP Spoof</button>
+                <button data-type="dns_spoof"><i class="atk-icon dns"></i>DNS Spoof</button>
+            </div>
+
+            <label>TARGET SELECTION <small>اختيار المصدر والهدف</small></label>
+            <div class="ref-host-row">
+                <select id="attackSourceSelect" class="exact-input">
+                    <option value="h1">h1</option><option value="h2">h2</option>
+                    <option value="h3">h3</option><option value="h4">h4</option>
+                    <option value="h5">h5</option><option value="h6">h6</option>
+                    <option value="h7">h7</option><option value="h8">h8</option>
+                </select>
+                <button id="swapHostsBtn" class="ref-swap">→</button>
+                <select id="attackTargetSelect" class="exact-input">
+                    <option value="h1">h1</option><option value="h2">h2</option>
+                    <option value="h3">h3</option><option value="h4" selected>h4</option>
+                    <option value="h5">h5</option><option value="h6">h6</option>
+                    <option value="h7">h7</option><option value="h8">h8</option>
+                </select>
+            </div>
+
+            <div class="ref-pick-row">
+                <button id="pickSourceBtn" class="ref-mini active">Pick Source <small>مصدر</small></button>
+                <button id="pickTargetBtn" class="ref-mini">Pick Target <small>هدف</small></button>
+            </div>
+
+            <label>DURATION (seconds) <small>المدة بالثواني</small></label>
+            <input id="attackDurationInput" class="exact-input" type="number" min="5" max="300" value="60">
+        </div>
+
+        <div class="ref-panel ref-topology" id="topologyPanelBox">
+            <div class="ref-panel-title">
+                <h3>NETWORK TOPOLOGY <small>طوبولوجيا الشبكة</small></h3>
+                <div class="ref-title-actions">
+                    <span id="cleanTopologyHint">Mode: Pick Source</span>
+                    <button id="topologyFullscreenBtn" class="ref-clear">⛶</button>
+                </div>
+            </div>
+            <div class="ref-canvas-box">
+                <canvas id="attackTopologyCanvas"></canvas>
+            </div>
+            <div class="ref-legend">
+                <span><i class="normal"></i>Normal <small>طبيعي</small></span>
+                <span><i class="traffic"></i>High Traffic <small>حركة عالية</small></span>
+                <span><i class="attack"></i>Attack Path <small>مسار الهجوم</small></span>
+                <span><i class="blocked"></i>Blocked <small>محظور</small></span>
+            </div>
+
+            <div id="topologyLiveFlowPanel" class="topology-live-flow-panel starship-flow-console">
+                <div class="starship-flow-header">
+                    <div>
+                        <strong>LIVE SDN THREAT VECTOR</strong>
+                        <small>متجه تهديد الشبكة المباشر</small>
+                    </div>
+                    <span id="topologyFlowStatus" class="starship-status-pill">STANDBY</span>
+                </div>
+
+                <div class="starship-vector-stage">
+                    <div class="starship-node origin flow-attacker-card" title="Select attacker host">
+                        <span>ATTACK ORIGIN</span>
+                        <small>مصدر الهجوم</small>
+                        <b id="topologyAttackerIp">h1 · 192.0.2.1</b>
+                        <em>HOST SOURCE</em>
+                    </div>
+
+                    <div class="starship-vector-core">
+                        <div class="vector-line">
+                            <i></i><i></i><i></i>
+                        </div>
+                        <strong id="topologyFlowPath">192.0.2.1 → 192.0.2.4</strong>
+                        <small id="topologyAttackType">DDoS - ICMP Flood</small>
+                    </div>
+
+                    <div class="starship-node impact flow-target-card" title="Select target host">
+                        <span>IMPACT NODE</span>
+                        <small>عقدة الهدف</small>
+                        <b id="topologyTargetIp">h4 · 192.0.2.4</b>
+                        <em>HOST TARGET</em>
+                    </div>
+                </div>
+
+                <div class="starship-telemetry-grid">
+                    <div>
+                        <span>PACKETS</span>
+                        <small>الحزم</small>
+                        <b id="topologyPackets">0</b>
+                    </div>
+                    <div>
+                        <span>RATE</span>
+                        <small>السرعة</small>
+                        <b id="topologyRate">0 Mbps</b>
+                    </div>
+                    <div>
+                        <span>ELAPSED</span>
+                        <small>الزمن</small>
+                        <b id="topologyElapsed">0s</b>
+                    </div>
+                    <div>
+                        <span>RISK</span>
+                        <small>الخطر</small>
+                        <b id="topologyRisk">PENDING</b>
+                    </div>
+                </div>
+
+                <div class="starship-action-dock">
+                    <button type="button" class="starship-action" data-action="inspect">
+                        <span>Inspect IP</span><small>فحص المصدر</small>
+                    </button>
+                    <button type="button" class="starship-action" data-action="isolate">
+                        <span>Isolate Host</span><small>عزل المضيف</small>
+                    </button>
+                    <button type="button" class="starship-action honeypot" data-action="honeypot">
+                        <span>Honeypot</span><small>تحويل لمصيدة</small>
+                    </button>
+                    <button type="button" class="starship-action danger" data-action="block">
+                        <span>Block IP</span><small>حظر المصدر</small>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="ref-panel ref-right">
+            <h3>ATTACK CONTROL <small>التحكم بالهجوم</small></h3>
+
+            <div class="ref-control-buttons">
+                <button id="startControllerBtn" class="ref-btn blue">START CONTROLLER <small>تشغيل الكنترولر</small></button>
+                <button id="stopControllerBtn" class="ref-btn purple">STOP CONTROLLER <small>إيقاف الكنترولر</small></button>
+                <button id="startTopologyBtn" class="ref-btn blue">START TOPOLOGY <small>تشغيل الشبكة</small></button>
+                <button id="stopTopologyBtn" class="ref-btn purple">STOP TOPOLOGY <small>إيقاف الشبكة</small></button>
+                <button id="startAttackBtn" class="ref-btn start">START ATTACK <small>بدء الهجوم</small></button>
+                <button id="stopAttackBtn" class="ref-btn stop">STOP ATTACK <small>إيقاف الهجوم</small></button>
+                <button id="swapHostsBtn2" class="ref-btn purple">SWAP HOSTS <small>تبديل المصدر والهدف</small></button>
+                <button id="refreshSdnBtn" class="ref-btn blue">REFRESH STATUS <small>تحديث الحالة</small></button>
+                <button id="emergencyStopBtn" class="ref-btn emergency">EMERGENCY STOP <small>إيقاف فوري للطوارئ</small></button>
+            </div>
+
+            <div class="ref-info">
+                <h3>ATTACK INFORMATION <small>معلومات الهجوم</small></h3>
+                <div><span>Attack Type <small>نوع الهجوم</small></span><b id="proAttackType">DDoS - ICMP Flood</b></div>
+                <div><span>Status <small>الحالة</small></span><b id="proAttackState">STOPPED</b></div>
+                <div><span>Source Host <small>مصدر الهجوم</small></span><b id="proSourceHost">h1 (192.0.2.1)</b></div>
+                <div><span>Target Host <small>هدف الهجوم</small></span><b id="proTargetHost">h4 (192.0.2.4)</b></div>
+                <div><span>Duration <small>المدة</small></span><b id="proDuration">60 seconds</b></div>
+                <div><span>Packets Sent <small>الحزم المرسلة</small></span><b id="proPackets">0</b></div>
+                <div><span>Start Time <small>وقت البدء</small></span><b id="proStartTime">-</b></div>
+                <div><span>Progress <small>التقدم</small></span><b id="proProgress">0%</b></div>
+                <div class="ref-progress"><i id="cleanProgressBar"></i></div>
+            </div>
+        </div>
+
+    </div>
+    <div class="ref-bottom-grid">
+        <div class="ref-panel">
+            <div class="ref-panel-title">
+                <h3>LIVE ATTACK LOG <small>سجل الهجوم المباشر</small></h3>
+                <div class="ref-log-actions"><button id="logFullscreenBtn" class="ref-clear">⛶</button><button id="clearAttackLog" class="ref-clear">CLEAR LOG</button><button id="cleanRuntimeLogsBtn" class="ref-clear">CLEAN RUNTIME LOGS</button></div>
+            </div>
+            <div id="sdnLiveConsole" class="ref-log-box"></div>
+        </div>
+
+        <div class="ref-panel">
+            <h3>LIVE TRAFFIC MONITOR <small>مراقبة حركة الشبكة المباشرة</small></h3>
+            <canvas id="attackTrafficCanvas" class="ref-traffic-canvas"></canvas>
+            <div class="ref-traffic-stats">
+                <div><span>CURRENT TRAFFIC <small>الحركة الحالية</small></span><b id="currentTrafficValue">0 pps</b></div>
+                <div><span>PEAK TRAFFIC <small>أعلى حركة</small></span><b id="peakTrafficValue">0 pps</b></div>
+                <div><span>TOTAL PACKETS <small>إجمالي الحزم</small></span><b id="proTotalPackets">0</b></div>
+                <div><span>DROPPED PACKETS <small>الحزم المسقطة</small></span><b id="droppedPacketsValue">0</b></div>
+            </div>
+        </div>
+
+        <div class="ref-panel ref-ai">
+            <h3>AI ANALYSIS <small>تحليل الذكاء الاصطناعي</small></h3>
+            <div id="proAiGuidance">
+                <b>AI ANALYSIS:</b><br>
+                System ready. Select source and target, then launch controlled attack.
+                <br><br><span>● AI Status: Active and Monitoring</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="ref-status-bar">
+        <div class="status-raw"><span>RAW EVENTS <small>الأحداث الخام</small></span><b id="rawEvents">0</b><em id="rawChange">+0/s</em></div>
+        <div class="status-anomaly"><span>ANOMALIES <small>الشذوذات</small></span><b id="anomalies">0</b><em id="anomaliesChange">+0/s</em></div>
+        <div class="status-threat"><span>THREAT MATCHES <small>مطابقات التهديد</small></span><b id="threatMatches">0</b><em id="threatChange">+0/s</em></div>
+        <div class="status-response"><span>RESPONSES <small>الاستجابات</small></span><b id="responses">0</b><em id="responsesChange">+0/s</em></div>
+        <div class="status-blocked"><span>BLOCKED IPS <small>العناوين المحظورة</small></span><b id="blockedIPs">0</b><em id="blockedChange">+0/s</em></div>
+        <div class="status-health"><span>SYSTEM HEALTH <small>صحة النظام</small></span><b id="systemHealth">100%</b><em>✓</em></div>
+    </div>
+</section>
+
+
+
+
+</section>
+
+
+<section id="reports-section" class="content-screen">
+                <div class="rep-wrap">
+                    <div class="rep-head">
+                        <div class="rep-title">
+                            <div class="rep-icon">📄</div>
+                            <div>
+                                <h2>REPORTS CENTER <small>مركز التقارير</small></h2>
+                                <p>Preview of the reporting interface <small>معاينة واجهة التقارير</small></p>
+                            </div>
+                        </div>
+                        <div class="rep-top-cards">
+                            <div><i>📑</i><span>Total Reports<small>إجمالي التقارير</small></span><b id="repTotalReports">0</b></div>
+                            <div><i>✅</i><span>Generated Today<small>تم إنشاؤها اليوم</small></span><b id="repTodayReports">0</b></div>
+                            <div><i>🗓</i><span>This Week<small>هذا الأسبوع</small></span><b id="repWeekReports">0</b></div>
+                            <div><i>📈</i><span>This Month<small>هذا الشهر</small></span><b id="repMonthReports">0</b></div>
+                        </div>
+                    </div>
+
+                    <div class="rep-layout">
+                        <div class="rep-left">
+                            <div class="rep-panel">
+                                <h3>1. REPORT BUILDER <small>بناء التقرير</small></h3>
+                                <div class="rep-type-grid">
+                                    <button class="rep-type active" data-report-type="security">🛡<b>Security Operations Report</b><small>تقرير العمليات الأمنية</small></button>
+                                    <button class="rep-type" data-report-type="incident">🎯<b>Incident Analysis Report</b><small>تقرير تحليل الحوادث</small></button>
+                                    <button class="rep-type" data-report-type="forensics">🧬<b>Forensics Report</b><small>تقرير الأدلة الجنائية</small></button>
+                                    <button class="rep-type" data-report-type="legal">⚖<b>Legal Mapping Report</b><small>تقرير الربط القانوني</small></button>
+                                </div>
+                            </div>
+
+                            <div class="rep-panel">
+                                <h3>2. TIME RANGE <small>نطاق الوقت</small></h3>
+                                <div class="rep-range-grid">
+                                    <button class="rep-range" data-range="1h">Last Hour<small>آخر ساعة</small></button>
+                                    <button class="rep-range active" data-range="24h">Last Day<small>آخر يوم</small></button>
+                                    <button class="rep-range" data-range="7d">Last Week<small>آخر أسبوع</small></button>
+                                    <button class="rep-range" data-range="30d">Last Month<small>آخر شهر</small></button>
+                                </div>
+                            </div>
+
+                            <div class="rep-panel rep-content-panel">
+                                <h3>3. REPORT CONTENTS <small>محتويات التقرير</small></h3>
+                                <label><span>🖥 Executive Summary <small>الملخص التنفيذي</small></span><input type="checkbox" checked></label>
+                                <label><span>🌐 Threat Intelligence <small>استخبارات التهديد</small></span><input type="checkbox" checked></label>
+                                <label><span>⚠ Risk Assessment <small>تقييم المخاطر</small></span><input type="checkbox" checked></label>
+                                <label><span>⚡ Response Actions <small>إجراءات الاستجابة</small></span><input type="checkbox" checked></label>
+                                <label><span>🗂 Forensics Evidence <small>الأدلة الجنائية</small></span><input type="checkbox" checked></label>
+                                <label><span>⚖ Legal Mapping <small>الربط القانوني</small></span><input type="checkbox" checked></label>
+                            </div>
+                        </div>
+
+                        <div class="rep-middle">
+                            <div class="rep-panel">
+                                <h3>4. LIVE REPORT PREVIEW <small>معاينة التقرير المباشرة</small></h3>
+                                <div class="rep-paper" id="reportPreviewPaper">
+                                    <div class="rep-paper-head">
+                                        <div>
+                                            <h2>CyberDefense OS Security Report</h2>
+                                            <p>تقرير نظام الدفاع السيبراني</p>
+                                        </div>
+                                        <div class="rep-logo">🛡</div>
+                                    </div>
+
+                                    <div class="rep-meta">
+                                        <span>Generated: <b id="repGeneratedAt">--</b></span>
+                                        <span>Report ID: <b id="repReportId">RPT-LOCAL</b></span>
+                                        <span>Time Range: <b id="repRangeText">Last 24 Hours</b></span>
+                                    </div>
+
+                                    <h4>EXECUTIVE SUMMARY <small>الملخص التنفيذي</small></h4>
+                                    <div class="rep-summary-grid">
+                                        <div><span>Total Events</span><b id="repPreviewEvents">0</b><small>إجمالي الأحداث</small></div>
+                                        <div><span>Threats Detected</span><b id="repPreviewThreats">0</b><small>التهديدات</small></div>
+                                        <div><span>Risk Level</span><b id="repPreviewRisk">LOW</b><small>مستوى الخطر</small></div>
+                                        <div><span>Responses</span><b id="repPreviewResponses">0</b><small>الاستجابات</small></div>
+                                        <div><span>Evidence</span><b id="repPreviewEvidence">0</b><small>الأدلة</small></div>
+                                        <div><span>Legal Cases</span><b id="repPreviewLegal">0</b><small>القضايا القانونية</small></div>
+                                    </div>
+
+                                    <h4>REPORT WORKFLOW <small>تدفق التقرير</small></h4>
+                                    <div class="rep-flow">
+                                        <span>Events<small>الأحداث</small></span>
+                                        <i>→</i>
+                                        <span>Threat Intel<small>استخبارات</small></span>
+                                        <i>→</i>
+                                        <span>Risk<small>المخاطر</small></span>
+                                        <i>→</i>
+                                        <span>Response<small>الاستجابة</small></span>
+                                        <i>→</i>
+                                        <span>Forensics<small>الأدلة</small></span>
+                                        <i>→</i>
+                                        <span>Legal<small>القانوني</small></span>
+                                    </div>
+
+                                    <h4>AI RECOMMENDATION <small>توصية الذكاء الاصطناعي</small></h4>
+                                    <p id="repAiRecommendation">System is ready to generate a live security report from local database counters.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rep-right">
+                            <div class="rep-panel">
+                                <h3>5. EXPORT SETTINGS <small>إعدادات التصدير</small></h3>
+
+                                <div class="rep-export-options">
+                                    <label class="active"><input type="radio" name="repFormat" value="pdf" checked><span>📕 PDF Document<small>ملف PDF</small></span></label>
+                                    <label><input type="radio" name="repFormat" value="html"><span>💻 HTML Document<small>ملف HTML</small></span></label>
+                                    <label><input type="radio" name="repFormat" value="json"><span>{ } JSON Data<small>بيانات JSON</small></span></label>
+                                </div>
+
+                                <h3 class="rep-small-title">EXPORT LOCATION <small>موقع التصدير</small></h3>
+                                <div class="rep-path-row">
+                                    <input id="reportExportPath" value="Browser downloads (preview only)">
+                                    <button id="reportBrowseBtn" type="button">Browse</button>
+                                </div>
+
+                                <div class="rep-options">
+                                    <label>Include Charts <input type="checkbox" checked></label>
+                                    <label>Include Raw Data <input type="checkbox" checked></label>
+                                    <label>Include Recommendations <input type="checkbox" checked></label>
+                                    <label>Add Project Branding <input type="checkbox" checked></label>
+                                </div>
+
+                                <button id="generateMainReportBtn" class="rep-generate" type="button">
+                                    📄 GENERATE REPORT
+                                    <small>إنشاء التقرير</small>
+                                </button>
+
+                                <div id="reportGenerateResult" class="rep-result">Waiting for report generation...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+
+<section id="settings-section" class="content-screen">
+    <div class="cdo-settings-page">
+        <div class="cdo-settings-hero">
+            <div>
+                <div class="cdo-settings-kicker">SYSTEM SETTINGS CONTROL CENTER</div>
+                <h2>System Settings <span>إعدادات النظام</span></h2>
+                <p>Core local controls only: health check, runtime reset, backend cleanup, safe restart, and safe shutdown.</p>
+            </div>
+            <div class="cdo-settings-health-card">
+                <div class="cdo-settings-health-label">SYSTEM HEALTH</div>
+                <div id="settingsHealthScore" class="cdo-settings-health-score">--%</div>
+                <div id="settingsHealthNote" class="cdo-settings-health-note">Waiting for status...</div>
+            </div>
+        </div>
+
+        <div class="cdo-settings-grid core-only">
+            <button id="settingsHealthBtn" class="cdo-settings-action safe" type="button">
+                <strong>🩺 HEALTH CHECK</strong>
+                <small>فحص صحة النظام</small>
+            </button>
+
+            <button id="settingsRuntimeResetBtn" class="cdo-settings-action warn" type="button">
+                <strong>♻ RESET RUNTIME</strong>
+                <small>تصفير جلسة التشغيل</small>
+            </button>
+
+            <button id="settingsCleanupPreviewBtn" class="cdo-settings-action info" type="button">
+                <strong>🔎 CLEANUP PREVIEW</strong>
+                <small>معاينة التنظيف بدون حذف</small>
+            </button>
+
+            <button id="settingsCleanupRunBtn" class="cdo-settings-action danger" type="button">
+                <strong>🧹 CLEAN BACKEND DATA</strong>
+                <small>تنظيف الجداول مع Backup داخلي</small>
+            </button>
+
+            <button id="settingsRestartBtn" class="cdo-settings-action warn" type="button">
+                <strong>🔁 RESTART SYSTEM</strong>
+                <small>إعادة تشغيل النظام فعليًا</small>
+            </button>
+
+            <button id="settingsShutdownBtn" class="cdo-settings-action shutdown" type="button">
+                <strong>⏻ SHUTDOWN SYSTEM</strong>
+                <small>إطفاء النظام فعليًا</small>
+            </button>
+        </div>
+
+        <div class="cdo-settings-panels">
+            <div class="cdo-settings-panel">
+                <h3>Runtime State <small>حالة التشغيل</small></h3>
+                <div id="settingsRuntimeBox" class="cdo-settings-box">No status loaded yet.</div>
+            </div>
+
+            <div class="cdo-settings-panel">
+                <h3>Database State <small>حالة قاعدة البيانات</small></h3>
+                <div id="settingsDatabaseBox" class="cdo-settings-box">No database status loaded yet.</div>
+            </div>
+
+            <div class="cdo-settings-panel wide">
+                <h3>Operation Console <small>سجل عمليات الإعدادات</small></h3>
+                <div id="settingsConsole" class="cdo-settings-console">System Settings ready.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+        
+
+
+</main>
+    </div>
+
+    <div id="scanModal" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>System Scan (فحص النظام)</h3>
+                <button class="close-btn">×</button>
+            </div>
+            <div class="modal-body">هذه النافذة جاهزة الآن. التنفيذ الحقيقي لاحقًا.</div>
+        </div>
+    </div>
+
+    <div id="blockModal" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Block IP (حظر IP)</h3>
+                <button class="close-btn">×</button>
+            </div>
+            <div class="modal-body">هذه النافذة محفوظة لربط الاستجابة الحقيقية لاحقًا.</div>
+        </div>
+    </div>
+
+    <div id="refreshModal" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Emergency (طوارئ)</h3>
+                <button class="close-btn">×</button>
+            </div>
+            <div class="modal-body">هذه النافذة محفوظة لحالات الطوارئ والتصعيد الحقيقي لاحقًا.</div>
+        </div>
+    </div>
+
+    <div id="reportModal" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Generate Report (إنشاء تقرير)</h3>
+                <button class="close-btn">×</button>
+            </div>
+            <div class="modal-body">هذه النافذة محفوظة لربط التقارير الحقيقية لاحقًا.</div>
+        </div>
+    </div>
+
+    
+
+
+<div id="aiIntelModal" class="modal-overlay">
+    <div class="modal-box" style="
+        width:min(1180px,95vw);
+        max-height:92vh;
+        overflow:auto;
+        background:
+            radial-gradient(circle at top,#0d2642 0%,#07142b 38%,#030b18 100%);
+        border:1px solid rgba(65,215,255,.16);
+        border-radius:24px;
+        box-shadow:0 0 40px rgba(0,0,0,.55);
+        color:#e9f3ff;
+    ">
+
+        <div class="modal-header" style="
+            border-bottom:1px solid rgba(120,190,255,.12);
+            padding-bottom:14px;
+            margin-bottom:18px;
+        ">
+            <div>
+                <div style="
+                    color:#41d7ff;
+                    font-size:12px;
+                    letter-spacing:3px;
+                    font-weight:700;
+                ">
+                    CYBERDEFENSE OS
+                </div>
+
+                <h2 style="
+                    margin:8px 0 6px;
+                    font-size:38px;
+                    font-weight:900;
+                    letter-spacing:1px;
+                ">
+                    TACTICAL AI INTELLIGENCE
+                </h2>
+
+                <div style="color:#91a8d7">
+                    Live operational AI analysis and monitoring
+                    <small>المراقبة والتحليل اللحظي</small>
+                </div>
+            </div>
+
+            <button class="close-btn">×</button>
+        </div>
+
+        <div id="aiIntelRuntime">
+
+        </div>
+
+    </div>
+</div>
+
+
+
+<!-- CDO_PATCH_30_REPORTS_FORCE_REAL_DOWNLOAD_BUTTON_START -->
+
+<!-- CDO_PATCH_30_REPORTS_FORCE_REAL_DOWNLOAD_BUTTON_END -->
+
+
+<!-- CDO_PATCH_31_REPORTS_CUSTOM_EXPORT_PATH_UI_START -->
+
+<!-- CDO_PATCH_31_REPORTS_CUSTOM_EXPORT_PATH_UI_END -->
+
+
+<script src="preview.js" defer></script><script src="visual-demo.js" defer></script><script src="ui-demo.js" defer></script></body>
+</html>
