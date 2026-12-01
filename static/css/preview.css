@@ -1,2 +1,52 @@
 .preview-banner{padding:10px;background:#172f43;color:#d9f3ff;text-align:center;font-size:12px;z-index:50;flex-shrink:0}button:disabled{cursor:not-allowed;opacity:.55}.preview-note{padding:14px;color:#b7d8e7} .content-screen[hidden]{display:none!important}
 .preview-collapsed .sidebar{width:72px!important;min-width:72px!important}.preview-collapsed .nav-label,.preview-collapsed .brand-text,.preview-collapsed .team-meta,.preview-collapsed .team-crown{display:none!important}.preview-feed{padding:9px 12px;border-bottom:1px solid #294356;font-size:13px}#forensicsFileResult{overflow-wrap:anywhere}@media print{body *{visibility:hidden}#reportPreviewPaper,#reportPreviewPaper *{visibility:visible}#reportPreviewPaper{position:absolute;left:0;top:0;width:100%}}
+
+/* Presentation polish: retain the original palette and layout. */
+:root{--ui-english:"Segoe UI","Inter",Arial,sans-serif;--ui-arabic:"Noto Sans Arabic","Tahoma","Segoe UI",Arial,sans-serif}
+html,body,button,input,select,textarea{font-family:var(--ui-english)!important;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{font-variant-numeric:tabular-nums}
+small,[class$="-ar"],[class*="-ar "],.topbar-title-ar,.nav-label small{font-family:var(--ui-arabic)!important;font-weight:500!important;letter-spacing:0!important;line-height:1.5!important}
+.nav-label strong{font-weight:650!important;font-size:14px!important;letter-spacing:.01em}
+.nav-label small{font-size:12px!important}
+.ref-infra-grid b,.ref-info b,.starship-node b,.starship-vector-core strong,.ref-traffic-stats b,.metric-value{font-family:var(--ui-english)!important;font-weight:650!important;letter-spacing:.005em!important}
+.ref-infra-grid em,.ref-info small,.starship-node em{font-family:var(--ui-english)!important;font-weight:500!important}
+.ui-icon{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.18em;flex:none;color:inherit;overflow:visible}
+.nav-icon{display:grid!important;place-items:center;width:26px!important;color:#91c8f6}
+.nav-icon .ui-icon{width:22px;height:22px}.nav-item.active .nav-icon{color:#e8f7ff}
+.metric-icon .ui-icon{width:28px;height:28px}.footer-icon .ui-icon,.btn-icon .ui-icon,.mode-icon .ui-icon{width:23px;height:23px}
+.tool-btn .ui-icon,.menu-icon .ui-icon,.theme-btn .ui-icon{width:21px;height:21px}
+.secure-icon .ui-icon{color:#3bdf90;width:23px;height:23px}
+.rep-type>.ui-icon{width:24px;height:24px}
+.simulation-indicator{color:#98b7cb;font-size:10px;font-weight:600;letter-spacing:.09em;white-space:nowrap;padding:4px 7px;border:1px solid rgba(132,180,217,.18);border-radius:6px}
+.sidebar .sidebar-top{margin-bottom:13px!important}.sidebar .nav-menu{margin-top:0!important}
+.preview-collapsed .sidebar .nav-item{justify-content:center;padding:10px 0!important}
+.preview-collapsed .sidebar .nav-icon{margin:0!important}
+.mini-wave{background:none!important;transform:none!important;animation:none!important;opacity:.9!important}
+.mini-wave svg{width:100%;height:100%;display:block}
+.metric-disabled .mini-wave{opacity:.18!important}
+.health-ring{transition:background .3s ease}
+.health-percent{font-family:var(--ui-english)!important;font-weight:700!important;letter-spacing:-.03em!important}
+[data-tone="red"]{color:#ff4f6d!important;text-shadow:0 0 9px rgba(255,79,109,.20)}
+[data-tone="green"]{color:#2fe07f!important}
+[data-tone="amber"]{color:#ffb744!important}
+.system-secure-box.presentation-alert,.ref-status-card.presentation-alert{border-color:#ff4f6d!important}
+.presentation-alert .secure-icon .ui-icon,.presentation-alert b{color:#ff4f6d!important}
+#topologyLiveFlowPanel.live .starship-status-pill{color:#ff4f6d!important;border-color:rgba(255,79,109,.55)!important;background:rgba(255,79,109,.13)!important}
+#topologyLiveFlowPanel.live .vector-line::after{filter:hue-rotate(150deg)}
+#topologyLiveFlowPanel.runtime-blocked .starship-status-pill::after{content:""!important}
+@media(max-width:1100px){.simulation-indicator{font-size:9px;padding:3px 4px}}
+@media(prefers-reduced-motion:reduce){.mini-wave svg,.health-ring{transition:none}}
+
+/* Final responsive layout: preserve the three-column dashboard without overflow. */
+#darkModeBtn, #lightModeBtn {
+  width: 42px !important; min-width: 42px !important; padding: 8px !important;
+  justify-content: center !important; align-items: center !important;
+}
+#darkModeBtn .ui-icon, #lightModeBtn .ui-icon { width: 20px; height: 20px; }
+.simulation-indicator { align-self:center !important; white-space:nowrap; padding:6px 9px !important; font-size:9px !important; }
+.ref-main-grid { grid-template-columns: minmax(210px, .85fr) minmax(360px, 1.55fr) minmax(260px, 1fr) !important; }
+.ref-main-grid > *, .ref-control-buttons > *, .ref-bottom-grid > * { min-width:0 !important; max-width:100% !important; }
+.ref-control-buttons { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+.ref-control-buttons .ref-btn { white-space:normal !important; min-width:0 !important; font-size:11px !important; }
+.ref-control-buttons .ref-btn small { white-space:normal !important; }
+@media(max-width:1200px) { .ref-main-grid { grid-template-columns:minmax(0,1fr) !important; } }

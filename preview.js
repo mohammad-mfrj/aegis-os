@@ -5,5 +5,4 @@ all("button").forEach(b=>{if(!b.dataset.target){b.disabled=true;b.title="Visual 
 all("[data-target]").forEach(b=>b.addEventListener("click",()=>openPage(b.dataset.target)));
 all("input,select").forEach(e=>e.disabled=true);
 all("a").forEach(e=>e.addEventListener("click",event=>event.preventDefault()));
-all(".content-screen").forEach(el=>{const p=document.createElement("p");p.className="preview-note";p.textContent="Interactive demonstration • All operational states and metrics are illustrative.";el.prepend(p)});
 openPage("dashboard-section");

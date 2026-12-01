@@ -11,7 +11,7 @@ function syncSelections(){state.source=$("attackSourceSelect").value;state.targe
 function render(){
  const title=$("attackTypeSelect").selectedOptions[0].textContent.trim(), flow=$("topologyLiveFlowPanel"), elapsed=state.seconds;
  flow.classList.toggle("live",state.attackRunning);flow.classList.toggle("runtime-blocked",isolated);
- const vals={proControllerState:controller?"RUNNING":"STOPPED",proTopologyState:topology?"RUNNING":"STOPPED",proSwitchCount:topology?4:0,proHostCount:topology?8:0,proLinkCount:topology?12:0,proTopologyStatusText:topology?"DEMO ONLINE":"STANDBY",proAttackState:state.attackRunning?"RUNNING (DEMO)":isolated?"ISOLATED (DEMO)":"STOPPED",proAttackType:title,proSourceHost:state.source+" ("+ip(state.source)+")",proTargetHost:state.target+" ("+ip(state.target)+")",proDuration:state.duration+" seconds",proPackets:total,proTotalPackets:total,topologyPackets:total,topologyElapsed:elapsed+"s",proProgress:Math.min(100,Math.round(elapsed/state.duration*100))+"%",currentTrafficValue:state.pps+" pps",peakTrafficValue:state.peak+" pps",topologyRate:(state.pps*.0064).toFixed(2)+" Mbps",topologyAttackerIp:state.source+" · "+ip(state.source),topologyTargetIp:state.target+" · "+ip(state.target),topologyFlowPath:ip(state.source)+" → "+ip(state.target),topologyAttackType:title,topologyFlowStatus:state.attackRunning?"SIM ACTIVE":isolated?"ISOLATED":"STANDBY",topologyRisk:state.attackRunning?"HIGH":"LOW",proAiGuidance:"Illustrative scenario: "+(selectedAction||"awaiting interaction")+". No real system operation.",riskLevelValue:state.attackRunning?"HIGH":"LOW",riskScoreValue:state.attackRunning?82:0,riskSummaryLevel:state.attackRunning?"HIGH":"LOW",riskSummaryScore:state.attackRunning?82:0,aiPageStatus:"DEMO",aiPageSummary:"Illustrative scenario: "+(selectedAction||"standby"),rspExecutionStatus:isolated?"DEMO RESPONSE":"STANDBY",systemStatusTop:state.attackRunning?"DEMO ALERT":"DEMO SECURE"};
+ const vals={proControllerState:controller?"RUNNING":"STOPPED",proTopologyState:topology?"RUNNING":"STOPPED",proSwitchCount:topology?4:0,proHostCount:topology?8:0,proLinkCount:topology?12:0,proTopologyStatusText:topology?"ONLINE":"STANDBY",proAttackState:state.attackRunning?"RUNNING":isolated?"ISOLATED":"STOPPED",proAttackType:title,proSourceHost:state.source+" ("+ip(state.source)+")",proTargetHost:state.target+" ("+ip(state.target)+")",proDuration:state.duration+" seconds",proPackets:total,proTotalPackets:total,topologyPackets:total,topologyElapsed:elapsed+"s",proProgress:Math.min(100,Math.round(elapsed/state.duration*100))+"%",currentTrafficValue:state.pps+" pps",peakTrafficValue:state.peak+" pps",topologyRate:(state.pps*.0064).toFixed(2)+" Mbps",topologyAttackerIp:state.source+" · "+ip(state.source),topologyTargetIp:state.target+" · "+ip(state.target),topologyFlowPath:ip(state.source)+" → "+ip(state.target),topologyAttackType:title,topologyFlowStatus:state.attackRunning?"ACTIVE":isolated?"ISOLATED":"STANDBY",topologyRisk:state.attackRunning?"HIGH":"LOW",proAiGuidance:"Illustrative scenario: "+(selectedAction||"awaiting interaction")+". No real system operation.",riskLevelValue:state.attackRunning?"HIGH":"LOW",riskScoreValue:state.attackRunning?82:0,riskSummaryLevel:state.attackRunning?"HIGH":"LOW",riskSummaryScore:state.attackRunning?82:0,aiPageStatus:"DEMO",aiPageSummary:"Illustrative scenario: "+(selectedAction||"standby"),rspExecutionStatus:isolated?"DEMO RESPONSE":"STANDBY",systemStatusTop:state.attackRunning?"DEMO ALERT":"DEMO SECURE"};
  Object.entries(vals).forEach(([k,v])=>text(k,v));$("cleanProgressBar").style.width=vals.proProgress;
  document.querySelectorAll(".ref-attack-list button").forEach(b=>b.classList.toggle("active",b.dataset.type===$("attackTypeSelect").value));
 }
@@ -19,8 +19,8 @@ function stop(message){state.attackRunning=false;state.pps=0;selectedAction=mess
 function bind(id,fn){const e=$(id);if(!e)return;e.disabled=false;e.title="Visual simulation only";e.addEventListener("click",fn);}
 ["attackTypeSelect","attackSourceSelect","attackTargetSelect","attackDurationInput"].forEach(id=>{$(id).disabled=false;$(id).addEventListener("change",syncSelections)});
 document.querySelectorAll(".ref-attack-list button").forEach(b=>{b.disabled=false;b.addEventListener("click",()=>{$("attackTypeSelect").value=b.dataset.type;syncSelections()})});
-bind("startControllerBtn",()=>{controller=true;log("info","Virtual controller ready");render()});
-bind("stopControllerBtn",()=>{controller=false;topology=false;stop("Virtual controller stopped")});
+bind("startControllerBtn",()=>{controller=true;log("info","Controller ready");render()});
+bind("stopControllerBtn",()=>{controller=false;topology=false;stop("Controller stopped")});
 bind("startTopologyBtn",()=>{if(!controller){log("info","Start the virtual controller first");return}topology=true;isolated=false;log("info","Virtual topology ready");render()});
 bind("stopTopologyBtn",()=>{topology=false;stop("Virtual topology stopped")});
 bind("startAttackBtn",()=>{if(!controller||!topology||isolated||state.source===state.target){log("info","Select distinct virtual hosts and initialize the demo");return}if(state.attackRunning)return;state.attackRunning=true;state.seconds=0;total=0;state.peak=0;started=Date.now();text("proStartTime",new Date().toLocaleTimeString());selectedAction="Synthetic incident running";log("info",selectedAction);render()});
@@ -62,13 +62,13 @@ setInterval(()=>{if(state.attackRunning){state.seconds=Math.floor((Date.now()-st
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         if(sub){
-            ctx.font = "bold 13px Arial";
+            ctx.font = "600 13px \"Segoe UI\", sans-serif";
             ctx.fillText(label,x,y-5);
             ctx.fillStyle = "#9be7ff";
-            ctx.font = "bold 8px Arial";
+            ctx.font = "500 10px \"Segoe UI\", sans-serif";
             ctx.fillText(sub,x,y+9);
         }else{
-            ctx.font = "bold 16px Arial";
+            ctx.font = "650 15px \"Segoe UI\", sans-serif";
             ctx.fillText(label,x,y+1);
         }
         ctx.restore();
@@ -204,7 +204,7 @@ setInterval(()=>{if(state.attackRunning){state.seconds=Math.floor((Date.now()-st
             ctx.restore();
         }
 
-        drawNode(ctx, controller.x, controller.y, "Controller", "#41d7ff", 90, 44, "Virtual controller");
+        drawNode(ctx, controller.x, controller.y, "Controller", "#41d7ff", 90, 44, "Controller");
         Object.entries(switches).forEach(([id,sw]) => drawNode(ctx, sw.x, sw.y, id, "#60a5fa", 45, 34));
 
         Object.entries(hosts).forEach(([id,h]) => {
