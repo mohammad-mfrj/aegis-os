@@ -2562,9 +2562,9 @@ body.cdo-fs-final-active .cdo-fs-final-btn::before {
 .dashboard-metric:hover,
 .health-metric:hover,
 .system-metric:hover,
-[class*="metric"]:hover,
-[class*="stat"]:hover,
-[class*="kpi"]:hover {
+[class*="metric"]:hover:not(#dashboard-section .stats-grid, #dashboard-section .stats-grid *),
+[class*="stat"]:hover:not(#dashboard-section .stats-grid, #dashboard-section .stats-grid *),
+[class*="kpi"]:hover:not(#dashboard-section .stats-grid, #dashboard-section .stats-grid *) {
     transform: translateY(-4px) !important;
     border-color: rgba(56,189,248,0.58) !important;
     background: linear-gradient(135deg, rgba(18,36,74,0.94), rgba(8,18,42,0.98)) !important;
