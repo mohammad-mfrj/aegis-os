@@ -213,7 +213,7 @@
 /* ========== CDO_SYSTEM_SETTINGS_CONTROL_CENTER_STYLE_END ========== */
 </style>
 
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="static/css/preview.css?v=4"></head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="static/css/preview.css?v=5"></head>
 <body>
     <div class="app-shell">
         <aside class="sidebar">
@@ -262,7 +262,8 @@
 
 
 
-                </nav>
+                <button class="nav-item" data-target="about-section"><span class="nav-icon"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9h.01"/></svg></span><span class="nav-label"><strong>About Project</strong><small>نبذة عن المشروع</small></span></button>
+</nav>
 
 
         </aside>
@@ -1520,6 +1521,42 @@
         
 
 
+<section id="about-section" class="content-screen">
+<div class="about-project" dir="rtl" lang="ar">
+<header class="about-hero"><div class="about-kicker" dir="ltr">AEGIS OS / PROJECT ARCHITECTURE</div><h2>نظام الدفاع السيبراني المتكامل</h2><p>نظام تشغيل دفاعي مخصص للشبكات الداخلية، يجمع الرصد والتحليل والاستجابة ضمن بيئة موحدة ومعزولة عن الإنترنت.</p><div class="about-status"><div><b>النموذج الحالي</b>بيئة Linux افتراضية ومختبر SDN</div><div><b>الهدف المستقبلي</b>صورة ISO مستقلة وربط مركزي آمن</div></div></header>
+<section class="about-panel"><h3>معمارية النظام المستهدفة <small dir="ltr">System architecture</small></h3><div class="about-flow" dir="ltr"><div><b>Managed network</b><small>Devices &amp; servers</small></div><span aria-hidden="true">→</span><div><b>Telemetry</b><small>Discovery &amp; sensors</small></div><span aria-hidden="true">→</span><div><b>AEGIS OS</b><small>Detection · risk · analysis</small></div><span aria-hidden="true">→</span><div><b>Response</b><small>Policy · containment</small></div><span aria-hidden="true">→</span><div><b>Central server</b><small>Secure management</small></div></div><p class="about-note">شبكة الإدارة منفصلة عن شبكة الرصد. المصيدة وبيئة Sandbox في نطاق احتواء معزول. لا يعتمد التشغيل المحلي على الإنترنت.</p></section>
+<section class="about-panel"><h3>هوية النظام والتثبيت <small dir="ltr">System &amp; deployment</small></h3><div class="about-qa">
+<article><h4>ما هو AEGIS OS؟</h4><p>نظام دفاع سيبراني قائم على Linux، يجمع مراقبة الشبكات وتحليل التهديدات وتقييم المخاطر والاستجابة والتحقيق الرقمي. النموذج الحالي يعمل في بيئة افتراضية، والهدف تحويله إلى نظام تشغيل دفاعي مستقل قابل للتثبيت.</p></article>
+<article><h4>كيف يتم تثبيته؟</h4><p>يُخطط لتجهيز صورة ISO قابلة للإقلاع تتضمن Linux والخدمات الدفاعية والواجهة. تُثبّت على جهاز مخصص من USB أو وسيط افتراضي مثل أي نظام تشغيل، ثم تُخصص الموارد وتُضبط واجهات الشبكة. لم يُثبت اكتمال صورة ISO نهائية بعد.</p></article>
+<article><h4>هل يحتاج إلى نظام سابق أو الإنترنت؟</h4><p>بعد اكتمال ISO واختبارها لن يحتاج إلى نظام سابق. التصميم يستهدف شبكة مؤسسة داخلية معزولة عن الإنترنت، مع تشغيل محلي وتحديثات من قنوات إدارية موثوقة. النموذج الحالي يعمل فوق Linux داخل بيئة افتراضية.</p></article>
+</div></section>
+<section class="about-panel"><h3>اكتشاف الأجهزة والربط بالخادم <small dir="ltr">Discovery &amp; integration</small></h3><div class="about-qa">
+<article><h4>كيف يكتشف الأجهزة تلقائيًا؟</h4><p>يتعرف على واجهات الشبكة وعناوينها ومساراتها. التصميم المستهدف يدمج معلومات ARP وIPv6 Neighbor Discovery وسجلات DHCP وجداول المحولات لتحديد IP وMAC وحالة الاتصال وآخر ظهور عند توفرها.</p></article>
+<article><h4>هل يكتشف جميع الأجهزة على الشبكة؟</h4><p>يرصد الأجهزة المرئية ضمن النطاق المصرح به. الأجهزة خلف VLAN أو موجّه تحتاج مصادر قياس أو تكاملًا مع المحولات، وقد لا تظهر الأجهزة الصامتة فورًا. لا يُضمن اكتشاف الجميع دون تجهيز الشبكة.</p></article>
+<article><h4>كيف يتعرف على السيرفر الأساسي؟</h4><p>يُحدد عنوان الخادم الداخلي أثناء الإعداد أو عبر DNS داخلي موثوق. يتحقق من هوية الخادم بشهادة المؤسسة، ويسجل الجهاز ويستقبل السياسات المصرح بها.</p></article>
+<article><h4>كيف يتم الربط بالخادم الأساسي؟</h4><p>التصميم المستهدف يستخدم شبكة إدارة داخلية منفصلة، وHTTPS/TLS مع مصادقة متبادلة mTLS لتبادل القياسات والسياسات. الربط الإنتاجي المركزي لم يُثبت في النسخة المتاحة.</p></article>
+<article><h4>كيف يستقبل حركة الشبكة؟</h4><p>تُستخدم مصادر سجلات ومنافذ مراقبة SPAN أو TAP عند تجهيز الشبكة. الرصد السلبي لا يوقف المرور؛ العزل يحتاج محول SDN أو جدارًا ناريًا متكاملًا ومصرحًا له.</p></article>
+</div></section>
+<section class="about-panel"><h3>التقنيات والبروتوكولات <small dir="ltr">Technology &amp; protocols</small></h3><div class="about-qa">
+<article><h4>ما التقنيات المستخدمة؟</h4><p>من المكونات المعروفة في النموذج: Linux وPython وFlask وSQLite وHTML/CSS/JavaScript، مع Mininet وOpen vSwitch (OVS) ووحدة تحكم SDN في المختبر.</p></article>
+<article><h4>ما البروتوكولات المستخدمة؟</h4><p>يتناول المختبر حركة IP وTCP وUDP وICMP. OpenFlow هو بروتوكول التحكم المقترح مع المحولات المتوافقة ضمن SDN. للاكتشاف والربط المستهدف: ARP وIPv6 NDP وDHCP وDNS الداخلي وHTTPS/TLS/mTLS، مع Syslog عبر TLS أو IPFIX للتكامل عند الحاجة. لم تُتحقق إصدارات البروتوكولات وتنفيذ جميع التكاملات.</p></article>
+<article><h4>لماذا SDN؟</h4><p>لفصل التحكم عن تمرير البيانات وتمكين إدارة سياسات الشبكة مركزيًا. يتيح Mininet وOVS اختبار المفهوم في مختبر قبل نشره على محولات فعلية متوافقة.</p></article>
+<article><h4>كيف يعمل الذكاء الاصطناعي؟</h4><p>يستهدف دمج مؤشرات الأحداث والسياق وتقييم المخاطر لإنتاج تحليل وتوصية للمشغل. نسب الثقة في الموقع توضيحية؛ نوع النموذج النهائي ودقته يحتاجان توثيقًا واختبارًا مستقلين.</p></article>
+</div></section>
+<section class="about-panel"><h3>المصيدة والعزل والاستجابة <small dir="ltr">Honeypot &amp; sandbox</small></h3><div class="about-qa">
+<article><h4>ما الـ Honeypot وما الـ Sandbox؟</h4><p>المصيدة بيئة خداع لجذب النشاط المشبوه ورصده. Sandbox بيئة تنفيذ معزولة لتحليل السلوك والملفات. يمكن دمجهما في نطاق احتواء معزول، لكنهما ليسا الشيء نفسه.</p></article>
+<article><h4>ما المصيدة المستخدمة في المشروع؟</h4><p>تعرض الواجهة خيار Honeypot للتحويل إلى بيئة احتواء ومراقبة. التصميم المستهدف يستخدم Sandbox محدودة الصلاحيات ومعزولة عن شبكة الإنتاج لجمع السلوك. لم يُتحقق من اسم محرك Sandbox أو تنفيذ التحويل فعليًا في النسخة المتاحة.</p></article>
+<article><h4>كيف يستجيب النظام للتهديد؟</h4><p>يستقبل الحدث ويجمع سياقه ثم يقيّم المخاطر ويحللها ويوصي بإجراء؛ يختار المشغل العزل أو الحظر أو التحويل للمصيدة حسب الصلاحيات، ثم تُسجل النتيجة والأدلة.</p></article>
+<article><h4>كيف يعزل الجهاز ويبقيه ظاهرًا؟</h4><p>يفصل بين سجل هوية الجهاز وسياسة تمرير حركته. يمكن تطبيق المنع عند نقطة التحكم المعتمدة دون حذف سجل الجهاز. يتوقف المرور فقط ضمن نطاق سيطرة تلك النقطة.</p></article>
+<article><h4>كيف يحفظ الأدلة؟</h4><p>تُسجل الأحداث والتوقيت والإجراءات ومصادرها، وتُحسب بصمات SHA-256 عند الحاجة. سلسلة الحيازة والتخزين المحمي والتوقيع جزء من تصميم الإنتاج المستهدف.</p></article>
+</div></section>
+<section class="about-panel"><h3>الحماية والتوسع والتقييم <small dir="ltr">Security &amp; validation</small></h3><div class="about-qa">
+<article><h4>كيف يُحمى النظام نفسه؟</h4><p>فصل شبكات الإدارة والرصد والمصيدة، أقل صلاحية، مصادقة موثوقة، تحكم حسب الأدوار، تشفير الاتصال، سجلات تدقيق وتحديثات موقعة ونسخ احتياطية. هذه ضوابط مستهدفة تحتاج اختبارًا قبل الإنتاج.</p></article>
+<article><h4>هل يدعم عدة خوادم؟</h4><p>التصميم المستهدف يدعم حساسات موزعة تتصل بخادم إدارة داخلي لتجميع الأحداث والسياسات. تحدد اختبارات الأداء السعة الفعلية.</p></article>
+<article><h4>كيف نثبت فاعليته؟</h4><p>باختبارات مختبرية مصرح بها، ومقارنة الرصد بحركة الشبكة، وقياس الدقة والإنذارات الكاذبة وزمن الاستجابة ونجاح العزل. لا توجد نسبة حماية مضمونة دون اختبار موثق.</p></article>
+<article><h4>ما الفرق بين الموقع والنظام؟</h4><p>الموقع محاكاة تفاعلية داخل المتصفح، لا يشغّل خدمات النظام ولا يتحكم بشبكة الزائر. النموذج الأصلي مختبري، ونسخة ISO والربط المركزي الإنتاجي مراحل تطوير مستهدفة.</p></article>
+</div></section>
+</div></section>
 </main>
     </div>
 

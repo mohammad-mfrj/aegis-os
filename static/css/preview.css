@@ -53,3 +53,25 @@ small,[class$="-ar"],[class*="-ar "],.topbar-title-ar,.nav-label small{font-fami
 
 /* Response flow: original state and white-focus rules remain in dashboard.css. */
 .cdo-rsp-timeline i{display:grid!important;place-items:center;color:#41d7ff;transition:background .35s,border-color .35s,box-shadow .35s,color .35s}.cdo-rsp-timeline .done i{color:#2fe07f}.cdo-rsp-timeline .pending i{color:#ff9b2f}.cdo-rsp-timeline > div:not(.done)::after{opacity:.25}.cdo-rsp-timeline > div.done::after{opacity:1}.starship-action-dock{scroll-margin:28px}.starship-action.rsp-response-action-focus{transition:box-shadow .2s ease,outline .2s ease}
+
+/* Project architecture page */
+#about-section .about-project{display:flex;flex-direction:column;gap:16px;text-align:right;color:#e8f1ff;font-family:"Noto Sans Arabic",Tahoma,"Segoe UI",Arial,sans-serif;line-height:1.8;padding-bottom:20px}
+#about-section .about-hero,#about-section .about-panel{background:linear-gradient(135deg,rgba(12,30,57,.95),rgba(9,18,42,.96));border:1px solid rgba(78,147,222,.25);border-radius:18px;padding:22px;min-width:0}
+#about-section .about-kicker{color:#41d7ff;font-size:11px;letter-spacing:.12em;font-family:"Segoe UI",Arial,sans-serif;font-weight:650;text-align:right}
+#about-section h2{font-size:clamp(22px,2.5vw,34px);margin:8px 0;color:#f1f7ff;font-weight:700}
+#about-section p{margin:0;color:#c0d1e7;font-size:14px;line-height:1.95}
+#about-section .about-status{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+#about-section .about-status>div{padding:12px 15px;border:1px solid #294763;border-radius:12px;color:#a9c7e3;font-size:13px}
+#about-section .about-status b{display:block;color:#41d7ff;font-size:14px}
+#about-section h3{margin:0 0 16px;font-size:19px;font-weight:700;color:#e5f5ff;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#about-section h3 small{margin-right:auto;font:500 11px "Segoe UI",Arial,sans-serif!important;color:#88a9cb}
+#about-section .about-qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#about-section article{min-width:0;border:1px solid rgba(76,130,195,.2);border-radius:12px;background:rgba(5,15,34,.5);padding:15px 17px}
+#about-section h4{margin:0 0 8px;color:#72d8ff;font-size:15px;font-weight:700}
+#about-section .about-flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+#about-section .about-flow>div{flex:1;min-width:130px;border:1px solid #32658b;border-radius:11px;padding:12px 8px;text-align:center;background:#0b2139;font-family:"Segoe UI",Arial,sans-serif}
+#about-section .about-flow b{display:block;color:#a7e9ff;font-size:13px}
+#about-section .about-flow small{font:500 11px "Segoe UI",Arial,sans-serif!important;color:#97b3d0}
+#about-section .about-flow>span{color:#41d7ff}
+#about-section .about-note{margin-top:16px;color:#a9c7e3;font-size:13px;border-right:2px solid #41d7ff;padding:8px 12px}
+@media(max-width:900px){#about-section .about-qa,#about-section .about-status{grid-template-columns:1fr}#about-section .about-panel,#about-section .about-hero{padding:15px}#about-section .about-flow>span{display:none}}
