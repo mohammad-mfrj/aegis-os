@@ -113,3 +113,10 @@ body:has(#about-section.active-screen) .main-area{background:#000!important}
 #about-section .about-flow small,#about-section h3 small,#about-section .about-note{color:#97b3d0}
 #about-section .about-note{border-color:#41d7ff}
 #about-section .about-flow>span{color:#41d7ff}
+
+/* Fixed dark appearance, no redundant theme control. */
+.theme-switcher{display:none!important}
+#about-section,#about-section .about-project{background-color:#000!important}
+#about-section h2,#about-section h3,#about-section h4,#about-section .about-kicker,#about-section .about-status b,#about-section .about-flow b,#about-section .about-steps b{color:#41d7ff!important}
+#about-section p,#about-section .about-numbered,#about-section .about-numbered li,#about-section .about-status>div{color:#fff!important}
+#about-section h3 small,#about-section .about-flow small,#about-section .about-note{color:#b0c7df!important}
