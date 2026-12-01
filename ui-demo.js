@@ -60,7 +60,7 @@ function radar(){const stage=$("networkRadarStage"),list=$("radarDeviceList");al
 bind("quickScanSystemBtn",()=>{radar();put("quickActionsStatus","Inventory refreshed.")});bind("quickBlockIpBtn",()=>page("attack-section"));bind("quickEmergencyBtn",()=>{page("attack-section");$("emergencyStopBtn").click()});bind("quickGenerateReportBtn",()=>page("reports-section"));
 all(".mode-btn").forEach(b=>{b.disabled=false;b.addEventListener("click",()=>{all(".mode-btn").forEach(x=>x.classList.toggle("active",x===b));put("rspMode",b.classList.contains("guided-mode")?"GUIDED":"AUTO")})});
 all(".view-all-link").forEach((a,i)=>a.addEventListener("click",()=>page(["attack-section","risk-section","response-section"][i]||"attack-section")));
-["openResponseActionsBtn","openResponseActionsBtn2"].forEach(id=>bind(id,()=>page("attack-section")));bind("openAiIntelFromAiScreenBtn",()=>{put("aiIntelRuntime","Illustrative analysis only. "+$("aiPageSummary").textContent);show("aiIntelModal")});
+bind("openAiIntelFromAiScreenBtn",()=>{put("aiIntelRuntime","Illustrative analysis only. "+$("aiPageSummary").textContent);show("aiIntelModal")});
 let records=[],responses=[],last="",reports=0,paused=false;
 function rows(id,data){const body=$(id);body.replaceChildren();data.forEach(values=>{const tr=document.createElement("tr");values.forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.append(td)});body.append(tr)});}
 function feed(id,data){const root=$(id);if(!root)return;root.replaceChildren();data.forEach(v=>{const p=document.createElement("div");p.className="preview-feed";p.textContent=v;root.append(p)})}

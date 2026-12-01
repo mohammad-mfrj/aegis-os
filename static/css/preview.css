@@ -50,3 +50,6 @@ small,[class$="-ar"],[class*="-ar "],.topbar-title-ar,.nav-label small{font-fami
 .ref-control-buttons .ref-btn { white-space:normal !important; min-width:0 !important; font-size:11px !important; }
 .ref-control-buttons .ref-btn small { white-space:normal !important; }
 @media(max-width:1200px) { .ref-main-grid { grid-template-columns:minmax(0,1fr) !important; } }
+
+/* Response flow: original state and white-focus rules remain in dashboard.css. */
+.cdo-rsp-timeline i{display:grid!important;place-items:center;color:#41d7ff;transition:background .35s,border-color .35s,box-shadow .35s,color .35s}.cdo-rsp-timeline .done i{color:#2fe07f}.cdo-rsp-timeline .pending i{color:#ff9b2f}.cdo-rsp-timeline > div:not(.done)::after{opacity:.25}.cdo-rsp-timeline > div.done::after{opacity:1}.starship-action-dock{scroll-margin:28px}.starship-action.rsp-response-action-focus{transition:box-shadow .2s ease,outline .2s ease}
