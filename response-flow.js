@@ -42,9 +42,8 @@ function showActions(){
  clearTimeout(handoffTimer);
  requestAnimationFrame(()=>requestAnimationFrame(()=>{
   buttons.forEach(b=>b.classList.add("rsp-response-action-focus"));
-  dock.classList.add("cdo-response-focus-pulse");
   dock.scrollIntoView({behavior:"smooth",block:"center",inline:"nearest"});
-  handoffTimer=setTimeout(()=>{buttons.forEach(b=>b.classList.remove("rsp-response-action-focus"));dock.classList.remove("cdo-response-focus-pulse")},6500);
+  handoffTimer=setTimeout(()=>{buttons.forEach(b=>b.classList.remove("rsp-response-action-focus"))},2000);
  }));
 }
 ["openResponseActionsBtn","openResponseActionsBtn2"].forEach(id=>{const b=$(id);b.disabled=false;b.addEventListener("click",showActions)});
