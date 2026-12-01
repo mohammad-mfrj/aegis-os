@@ -75,3 +75,5 @@ small,[class$="-ar"],[class*="-ar "],.topbar-title-ar,.nav-label small{font-fami
 #about-section .about-flow>span{color:#41d7ff}
 #about-section .about-note{margin-top:16px;color:#a9c7e3;font-size:13px;border-right:2px solid #41d7ff;padding:8px 12px}
 @media(max-width:900px){#about-section .about-qa,#about-section .about-status{grid-template-columns:1fr}#about-section .about-panel,#about-section .about-hero{padding:15px}#about-section .about-flow>span{display:none}}
+
+#about-section .about-steps{display:grid;gap:10px;margin-top:16px}#about-section .about-steps>div{display:grid;grid-template-columns:155px minmax(0,1fr);gap:15px;align-items:center;border:1px solid rgba(76,130,195,.2);border-radius:12px;background:rgba(5,15,34,.5);padding:13px 15px}#about-section .about-steps b{font:600 14px "Segoe UI",Arial,sans-serif;color:#72d8ff;direction:ltr;text-align:right}#about-section .about-flow{margin:12px 0 20px}#about-section .about-qa{margin-top:14px}#about-section .about-project{scroll-margin-top:12px}@media(max-width:900px){#about-section .about-steps>div{grid-template-columns:1fr;gap:4px}}
